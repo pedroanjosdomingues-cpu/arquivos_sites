@@ -1,0 +1,3394 @@
+
+<!-- versao 15 (Responsivo Mobile Perfeito + Exclusão de Recados no Modo Noivos + Monograma em Destaque) -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mariana & Pedro — 10.07.2027</title>
+  <meta name="description" content="Convite de casamento de Mariana & Pedro — 10 de Julho de 2027, Joaquim Egídio, Campinas - SP.">
+  <meta name="theme-color" content="#11241a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mariana & Pedro — 10.07.2027">
+  <meta property="og:description" content="Você foi convidado para celebrar o nosso casamento! Toque para abrir o convite, confirmar presença e ver a lista de presentes.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311241a'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23c5a059' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23dfc896'%3EMP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --verde-profundo: #11241a;
+      --verde-bosque: #1d3b2b;
+      --verde-medio: #2e543e;
+      --verde-folha: #4d7a5e;
+      --verde-nevoa: #edf3ee;
+      --champagne-gold: #c5a059;
+      --champagne-light: #dfc896;
+      --champagne-glow: rgba(197, 160, 89, 0.25);
+      --carvao: #191f1b;
+      --cinza-editorial: #5e6b63;
+      --bg-linho: #fbf9f5;
+      --bg-card: #ffffff;
+      --borda-fina: #e5dfd5;
+      --borda-acetinada: #ebe5db;
+      --sombra-editorial: 0 16px 36px -12px rgba(17, 36, 26, 0.08);
+      --sombra-flutuante: 0 22px 48px -10px rgba(17, 36, 26, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-linho);
+      color: var(--carvao);
+      line-height: 1.8;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(197, 160, 89, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    body.envelope-bloqueado {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* =========================================================================
+       TELA DE INTRODUÇÃO POR VÍDEO (RESPONSIVA MOBILE)
+       ========================================================================= */
+    #video-intro-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #110c08;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 1.2s;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    #video-intro-screen.desaparecer {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #intro-video-element {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #110c08;
+      display: block;
+    }
+
+    #intro-video-element.modo-contain {
+      object-fit: contain;
+    }
+
+    #cloud-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(17, 36, 26, 0.95);
+      color: #ffffff;
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+      z-index: 999999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    #cloud-toast.visivel {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .video-play-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      color: #ffffff;
+      text-transform: uppercase;
+      background: rgba(17, 36, 26, 0.55);
+      backdrop-filter: blur(8px);
+      padding: 10px 24px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+      animation: pulseText 2s infinite ease-in-out;
+      transition: opacity 0.4s ease;
+      z-index: 2;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.6; transform: translate(-50%, 0); }
+      50% { opacity: 1; transform: translate(-50%, -4px); }
+    }
+
+    /* ESTILOS GERAIS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    .monograma {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 5px;
+      color: var(--champagne-gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .svg-icon {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: middle;
+      display: inline-block;
+    }
+
+    .ornamento-editorial {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 18px auto 28px;
+      color: var(--champagne-gold);
+      font-size: 0.8rem;
+    }
+
+    .ornamento-editorial::before,
+    .ornamento-editorial::after {
+      content: '';
+      height: 1px;
+      width: 60px;
+      background: linear-gradient(to right, transparent, var(--champagne-light), transparent);
+    }
+
+    .admin-bar {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 3000;
+    }
+
+    .btn-admin-modo {
+      background: rgba(17, 36, 26, 0.92);
+      color: #ffffff;
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      padding: 9px 22px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+    }
+
+    .btn-admin-modo:hover {
+      background: #0b1711;
+      border-color: var(--champagne-gold);
+      transform: translateY(-1px);
+    }
+
+    .btn-admin-modo.ativo {
+      background: #08120d;
+      border-color: #82a88d;
+      box-shadow: 0 0 16px rgba(130, 168, 141, 0.45);
+    }
+
+    .btn-edit-inline {
+      display: none;
+      background: #ffffff;
+      color: var(--verde-bosque);
+      border: 1px solid var(--champagne-gold);
+      padding: 3px 9px;
+      border-radius: 14px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      margin-left: 8px;
+      vertical-align: middle;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      transition: all 0.2s;
+    }
+
+    .btn-edit-inline:hover {
+      background: var(--verde-nevoa);
+      transform: scale(1.05);
+    }
+
+    /* 1. CAPA CENOGRÁFICA (RESPONSIVA MOBILE OTIMIZADA) */
+    .cover {
+      position: relative;
+      height: 100vh;
+      min-height: 640px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      color: #ffffff;
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .cover {
+        background-size: cover;
+        background-position: center;
+      }
+    }
+
+    .cover-admin-controls {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      max-width: calc(100% - 175px);
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      color: #ffffff;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+    }
+
+    .scroll-indicator::after {
+      content: '';
+      width: 1px;
+      height: 32px;
+      background: linear-gradient(to bottom, #ffffff, transparent);
+      animation: pulseLine 2s infinite;
+    }
+
+    @keyframes pulseLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      50.1% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* 2. VERSÍCULO BÍBLICO */
+    .section-versiculo {
+      padding: 95px 24px 50px;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .versiculo-texto {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-style: italic;
+      color: var(--verde-profundo);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .versiculo-ref {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 3.5px;
+      color: var(--champagne-gold);
+      font-weight: 500;
+    }
+
+    /* 3. MENSAGEM DOS NOIVOS */
+    .section-mensagem {
+      max-width: 840px;
+      margin: 20px auto 55px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .mensagem-container {
+      background: var(--bg-card);
+      border: 1px solid var(--borda-fina);
+      padding: 56px 48px;
+      border-radius: 4px;
+      box-shadow: var(--sombra-editorial);
+      position: relative;
+    }
+
+    .mensagem-container::before {
+      content: '';
+      position: absolute;
+      top: 10px; left: 10px; right: 10px; bottom: 10px;
+      border: 1px solid var(--borda-acetinada);
+      pointer-events: none;
+    }
+
+    .mensagem-titulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 500;
+      color: var(--verde-profundo);
+      margin-bottom: 14px;
+    }
+
+    .mensagem-corpo {
+      font-size: 1rem;
+      color: var(--cinza-editorial);
+      line-height: 2;
+    }
+
+    /* 4. GALERIA */
+    .section-galeria-fotos {
+      max-width: 1120px;
+      margin: 10px auto 85px;
+      padding: 0 24px;
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .galeria-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+    }
+
+    .foto-box {
+      background: #ffffff;
+      border: 1px solid var(--borda-fina);
+      padding: 16px 16px 24px;
+      border-radius: 4px;
+      box-shadow: var(--sombra-editorial);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .foto-box:nth-child(1) { transform: rotate(-0.8deg); }
+    .foto-box:nth-child(2) { transform: translateY(-8px); }
+    .foto-box:nth-child(3) { transform: rotate(0.8deg); }
+
+    .foto-box:hover {
+      transform: translateY(-8px) rotate(0deg) !important;
+      box-shadow: var(--sombra-flutuante);
+      border-color: var(--champagne-gold);
+    }
+
+    .foto-box-img-wrap {
+      width: 100%;
+      height: 340px;
+      overflow: hidden;
+      border-radius: 2px;
+      background: #eeebe6;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .foto-box-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .foto-box:hover .foto-box-img {
+      transform: scale(1.05);
+    }
+
+    /* 5. DATA, HORÁRIO & CONTAGEM */
+    .section-data {
+      position: relative;
+      padding: 110px 24px;
+      text-align: center;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: #ffffff;
+      border-top: 1px solid var(--borda-fina);
+      border-bottom: 1px solid var(--borda-fina);
+      overflow: hidden;
+    }
+
+    .data-overlay {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(13, 27, 20, 0.85);
+      backdrop-filter: blur(3px);
+      z-index: 1;
+    }
+
+    .data-content {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .data-horario-texto {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.8rem;
+      font-weight: 400;
+      margin-bottom: 38px;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 16px rgba(0,0,0,0.45);
+    }
+
+    .countdown-capsula {
+      display: inline-flex;
+      gap: 0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+      overflow: hidden;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .countdown-card {
+      padding: 26px 36px;
+      min-width: 125px;
+      position: relative;
+      text-align: center;
+    }
+
+    .countdown-card:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 25%; right: 0; width: 1px; height: 50%;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .countdown-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.6rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .countdown-lbl {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 2.5px;
+      color: var(--champagne-light);
+      margin-top: 8px;
+      display: block;
+    }
+
+    /* 6. LOCALIZAÇÃO */
+    .section-local {
+      max-width: 960px;
+      margin: 100px auto 0;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .section-titulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem;
+      color: var(--verde-profundo);
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .section-subtitulo {
+      color: var(--verde-medio);
+      font-size: 0.98rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .map-frame {
+      margin-top: 36px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--borda-fina);
+      height: 410px;
+      background: #e2e8f0;
+      box-shadow: var(--sombra-editorial);
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .endereco-card {
+      background: #ffffff;
+      padding: 26px 38px;
+      border: 1px solid var(--borda-fina);
+      border-radius: 4px;
+      margin-top: 26px;
+      font-size: 0.96rem;
+      color: var(--carvao);
+      display: inline-block;
+      box-shadow: var(--sombra-editorial);
+    }
+
+    /* 7. INFORMAÇÕES */
+    .section-info {
+      max-width: 1140px;
+      margin: 105px auto 0;
+      padding: 0 24px;
+    }
+
+    .info-horizontal-container {
+      display: flex;
+      background: #ffffff;
+      border: 1px solid var(--borda-fina);
+      box-shadow: var(--sombra-editorial);
+      border-radius: 6px;
+      margin-top: 42px;
+    }
+
+    .info-coluna {
+      flex: 1;
+      padding: 46px 36px;
+      text-align: left;
+      border-right: 1px solid var(--borda-acetinada);
+      transition: background 0.3s;
+    }
+
+    .info-coluna:hover {
+      background: var(--verde-nevoa);
+    }
+
+    .info-coluna:last-child {
+      border-right: none;
+    }
+
+    .info-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      color: var(--champagne-gold);
+    }
+
+    .info-coluna h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 500;
+      color: var(--verde-profundo);
+    }
+
+    .info-coluna p {
+      font-size: 0.9rem;
+      color: var(--cinza-editorial);
+      line-height: 1.9;
+    }
+
+    @media (max-width: 768px) {
+      .info-horizontal-container {
+        flex-direction: column;
+      }
+      .info-coluna {
+        border-right: none;
+        border-bottom: 1px solid var(--borda-acetinada);
+        padding: 32px 24px;
+      }
+      .info-coluna:last-child {
+        border-bottom: none;
+      }
+    }
+
+    /* 8. RSVP */
+    .section-rsvp-call {
+      max-width: 840px;
+      margin: 105px auto 0;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .rsvp-box-call {
+      background: var(--bg-card);
+      border: 1px solid var(--borda-fina);
+      border-radius: 6px;
+      padding: 64px 38px;
+      box-shadow: var(--sombra-editorial);
+      position: relative;
+    }
+
+    .rsvp-box-call::before {
+      content: '';
+      position: absolute;
+      top: 10px; left: 10px; right: 10px; bottom: 10px;
+      border: 1px solid var(--borda-acetinada);
+      pointer-events: none;
+    }
+
+    .prazo-tag {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--verde-medio);
+      border: 1px solid var(--champagne-gold);
+      padding: 6px 20px;
+      border-radius: 30px;
+      margin-bottom: 22px;
+      background: rgba(197, 160, 89, 0.08);
+    }
+
+    /* 9. PRESENTES */
+    .section-presentes {
+      max-width: 1140px;
+      margin: 105px auto 0;
+      padding: 0 24px;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 32px;
+      margin-top: 42px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 6px;
+      border: 1px solid var(--borda-fina);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--sombra-editorial);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card:hover {
+      border-color: var(--champagne-gold);
+      transform: translateY(-6px);
+      box-shadow: var(--sombra-flutuante);
+    }
+
+    .card-img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #e2e8f0;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 14px; right: 14px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--verde-profundo);
+      border: 1px solid var(--borda-fina);
+      backdrop-filter: blur(4px);
+    }
+
+    .badge-concluido {
+      background: var(--verde-profundo);
+      color: #fff;
+      border-color: var(--verde-profundo);
+    }
+
+    .card-body {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--verde-profundo);
+      margin-bottom: 4px;
+    }
+
+    .card-total {
+      color: var(--cinza-editorial);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .progress-box {
+      margin-bottom: 18px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--verde-medio);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar-track {
+      background: #ede8e1;
+      height: 7px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      background: linear-gradient(90deg, var(--verde-medio), var(--champagne-gold));
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.4s ease;
+    }
+
+    .slider-container {
+      background: var(--verde-nevoa);
+      border: 1px solid var(--borda-acetinada);
+      border-radius: 4px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .slider-details {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--verde-profundo);
+      margin-bottom: 8px;
+    }
+
+    .slider {
+      width: 100%;
+      accent-color: var(--verde-profundo);
+      cursor: pointer;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 10. MURAL DE RECADOS */
+    .section-mural-wrap {
+      position: relative;
+      margin: 110px 0 0;
+      padding: 110px 24px 80px;
+      text-align: center;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .mural-overlay {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(251, 249, 245, 0.96);
+      z-index: 1;
+    }
+
+    .mural-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .mural-form {
+      background: var(--bg-card);
+      border: 1px solid var(--borda-fina);
+      border-radius: 6px;
+      padding: 34px;
+      max-width: 620px;
+      margin: 32px auto 56px;
+      text-align: left;
+      box-shadow: var(--sombra-editorial);
+    }
+
+    .mural-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 28px;
+    }
+
+    .postit {
+      padding: 28px 22px 20px;
+      border-radius: 4px;
+      text-align: left;
+      box-shadow: 4px 10px 24px rgba(0,0,0,0.08);
+      position: relative;
+      border: 1px solid rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 170px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .postit:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      box-shadow: 6px 14px 28px rgba(0,0,0,0.14);
+      z-index: 5;
+    }
+
+    .postit::before {
+      content: '◇';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 22px;
+      background: var(--champagne-gold);
+      color: #ffffff;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .btn-deletar-postit {
+      display: none;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #b91c1c;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+
+    .postit.modo-admin-ativo .btn-deletar-postit {
+      display: flex;
+    }
+
+    .postit.tom-verde-salvia { background: #e3ede4; color: #162f21; transform: rotate(-1.4deg); }
+    .postit.tom-verde-oliva { background: #dbe6dc; color: #142b1e; transform: rotate(1.2deg); }
+    .postit.tom-verde-menta { background: #e7f1e9; color: #1a3826; transform: rotate(-0.8deg); }
+    .postit.tom-lavanda { background: #eee7f5; color: #2a1a3d; transform: rotate(1.6deg); }
+    .postit.tom-lilas-acinzentado { background: #e4ddf0; color: #241736; transform: rotate(-1.2deg); }
+    .postit.tom-roxo-suave { background: #ece2f5; color: #2c1640; transform: rotate(1deg); }
+
+    .postit-msg {
+      font-size: 0.94rem;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .postit-autor {
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-align: right;
+      margin-top: 14px;
+      opacity: 0.85;
+    }
+
+    /* 11. MONOGRAMA DE ENCERRAMENTO (DESTAQUE ELEGANTE) */
+    .section-monograma-fim {
+      padding: 90px 24px 110px;
+      text-align: center;
+      background: var(--bg-linho);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-top: 1px solid var(--borda-fina);
+    }
+
+    .monograma-fim-img-wrap {
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto 16px;
+      transition: transform 0.4s ease;
+      padding: 0 20px;
+    }
+
+    .monograma-fim-img-wrap:hover {
+      transform: scale(1.02);
+    }
+
+    .monograma-fim-img {
+      width: 100%;
+      height: auto;
+      max-height: 480px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 10px 25px rgba(17, 36, 26, 0.08));
+    }
+
+    .monograma-fim-legenda {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 5px;
+      color: var(--verde-bosque);
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+
+    /* BOTÕES */
+    .btn {
+      padding: 13px 26px;
+      border-radius: 3px;
+      font-size: 0.82rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: all 0.25s ease;
+      display: inline-block;
+    }
+
+    .btn-primary { background: var(--verde-profundo); color: #ffffff; }
+    .btn-primary:hover { background: var(--verde-medio); box-shadow: 0 4px 14px var(--champagne-glow); }
+    .btn-outline { background: transparent; color: var(--verde-profundo); border: 1px solid var(--verde-profundo); }
+    .btn-outline:hover { background: var(--verde-profundo); color: #ffffff; }
+    .btn-secondary { background: transparent; color: var(--cinza-editorial); border: 1px solid var(--borda-fina); font-size: 0.8rem; }
+    .btn-cancel { background: #fff5f5; color: #b91c1c; border: 1px solid #fecaca; }
+    .btn-cancel:hover { background: #fee2e2; }
+    .btn-disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+
+    /* MODAIS */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(11, 23, 17, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2500;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 6px;
+      max-width: 540px;
+      width: 100%;
+      padding: 38px 30px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 18px;
+      font-size: 1.4rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--cinza-editorial);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--verde-profundo);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--borda-fina);
+      font-size: 0.9rem;
+      color: var(--carvao);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: var(--champagne-gold);
+    }
+
+    .form-sub-header {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--verde-profundo);
+      margin: 22px 0 10px;
+      border-bottom: 1px solid var(--borda-acetinada);
+      padding-bottom: 4px;
+    }
+
+    .membro-linha {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .btn-remove-linha {
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      width: 36px;
+      height: 42px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .btn-remove-linha:hover {
+      background: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .btn-add-linha {
+      background: none;
+      border: 1px dashed var(--champagne-gold);
+      color: var(--verde-profundo);
+      padding: 10px;
+      border-radius: 3px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 4px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .btn-add-linha:hover {
+      background: var(--verde-nevoa);
+    }
+
+    .rsvp-membro-card {
+      background: var(--bg-linho);
+      border: 1px solid var(--borda-fina);
+      border-radius: 4px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .rsvp-membro-card.selecionado {
+      border-color: var(--champagne-gold);
+      background: var(--verde-nevoa);
+    }
+
+    .rsvp-membro-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .rsvp-membro-header input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--verde-profundo);
+      cursor: pointer;
+    }
+
+    .rsvp-membro-nome {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--verde-profundo);
+      flex: 1;
+    }
+
+    .rsvp-membro-tag {
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .rsvp-membro-tag.tag-menor {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .rsvp-membro-campos {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--borda-fina);
+      display: none;
+    }
+
+    .rsvp-membro-card.selecionado .rsvp-membro-campos {
+      display: block;
+    }
+
+    .payment-methods {
+      display: flex;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .method-btn {
+      flex: 1;
+      padding: 13px;
+      border: 1px solid var(--borda-fina);
+      border-radius: 3px;
+      background: #fff;
+      font-size: 0.82rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--cinza-editorial);
+      transition: all 0.2s;
+    }
+
+    .method-btn.active {
+      border-color: var(--verde-profundo);
+      background: var(--verde-nevoa);
+      color: var(--verde-profundo);
+    }
+
+    .mini-spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid #e2e8f0;
+      border-top-color: var(--verde-profundo);
+      border-radius: 50%;
+      animation: spinLoader 0.9s linear infinite;
+      margin: 16px auto 10px;
+    }
+
+    @keyframes spinLoader {
+      to { transform: rotate(360deg); }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 5000;
+      display: none;
+    }
+  </style>
+</head>
+<body class="envelope-bloqueado">
+
+  <!-- ========================================================================= -->
+  <!-- TELA DE INTRODUÇÃO POR VÍDEO                                              -->
+  <!-- ========================================================================= -->
+  <div id="video-intro-screen" onclick="iniciarReproducaoVideoIntro()">
+    <video id="intro-video-element" playsinline muted preload="auto"></video>
+    <div class="video-play-hint" id="video-play-hint">Toque para abrir o convite</div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="admin-bar">
+    <button class="btn-admin-modo" id="btn-admin-modo" onclick="alternarModoNoivos()">Modo Convidado</button>
+  </div>
+
+  <div id="cloud-toast" role="status" aria-live="polite"></div>
+
+  <!-- INPUTS DE UPLOAD OCULTOS (NUVEM CLOUDFLARE R2) -->
+  <input type="file" id="upload-midia-nuvem" style="display: none;" onchange="processarUploadMidiaNuvem(event)">
+  <input type="file" id="upload-pdf-convite" accept="application/pdf" style="display: none;" onchange="processarUploadPdf(event)">
+
+  <!-- 1. CAPA CENOGRÁFICA (CAPA E VÍDEO SEPARADOS PARA CELULAR E PC) -->
+  <section class="cover" id="cover-section">
+    <div class="cover-admin-controls">
+      <button class="btn-edit-inline" id="btn-admin-capa-mobile" onclick="abrirSeletorMidia('foto_capa_mobile', 'Foto da Capa — Celular (Vertical)', 'image/*')">Capa (Celular)</button>
+      <button class="btn-edit-inline" id="btn-admin-capa-pc" onclick="abrirSeletorMidia('foto_capa_pc', 'Foto da Capa — PC (Horizontal)', 'image/*')">Capa (PC)</button>
+      <button class="btn-edit-inline" id="btn-admin-video-mobile" onclick="abrirSeletorMidia('video_intro_mobile', 'Vídeo de Abertura — Celular (Vertical)', 'video/mp4,video/*')">Vídeo (Celular)</button>
+      <button class="btn-edit-inline" id="btn-admin-video-pc" onclick="abrirSeletorMidia('video_intro_pc', 'Vídeo de Abertura — PC (Horizontal)', 'video/mp4,video/*')">Vídeo (PC)</button>
+    </div>
+    <div class="scroll-indicator">Deslize para ver</div>
+  </section>
+
+  <!-- 2. VERSÍCULO BÍBLICO (JOÃO 2:2a) -->
+  <section class="section-versiculo reveal">
+    <div class="ornamento-editorial">◇</div>
+    <p class="versiculo-texto">
+      “<span id="txt-versiculo">Jesus também foi convidado para o casamento</span>”
+      <button class="btn-edit-inline" onclick="editarTexto('txt-versiculo')">Editar</button>
+    </p>
+    <div class="versiculo-ref">
+      <span id="txt-versiculo-ref">João 2:2a (TB)</span>
+      <button class="btn-edit-inline" onclick="editarTexto('txt-versiculo-ref')">Editar</button>
+    </div>
+  </section>
+
+  <!-- 3. MENSAGEM DOS NOIVOS -->
+  <section class="section-mensagem reveal">
+    <div class="mensagem-container">
+      <h2 class="mensagem-titulo">
+        <span id="txt-msg-titulo">Com carinho, Mariana & Pedro</span>
+        <button class="btn-edit-inline" onclick="editarTexto('txt-msg-titulo')">Editar</button>
+      </h2>
+      <div class="ornamento-editorial">◇</div>
+      <p class="mensagem-corpo">
+        <span id="txt-msg-corpo">Criamos este espaço para compartilhar cada detalhe deste momento único com quem mais amamos. Saber que você faz parte da nossa história e caminhará conosco até o altar enche nossos corações de gratidão e alegria!</span>
+        <button class="btn-edit-inline" onclick="editarTexto('txt-msg-corpo')">Editar</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. GALERIA DE 3 FOTOS -->
+  <section class="section-galeria-fotos reveal">
+    <div class="galeria-grid">
+      <div class="foto-box reveal reveal-delay-1">
+        <div class="foto-box-img-wrap">
+          <img class="foto-box-img" id="img-galeria-1" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700" alt="Foto dos Noivos 1">
+        </div>
+        <button class="btn-edit-inline" style="margin-top: 12px;" onclick="abrirSeletorGaleria(1)">Trocar Foto 1</button>
+      </div>
+
+      <div class="foto-box reveal reveal-delay-2">
+        <div class="foto-box-img-wrap">
+          <img class="foto-box-img" id="img-galeria-2" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700" alt="Foto dos Noivos 2">
+        </div>
+        <button class="btn-edit-inline" style="margin-top: 12px;" onclick="abrirSeletorGaleria(2)">Trocar Foto 2</button>
+      </div>
+
+      <div class="foto-box reveal reveal-delay-3">
+        <div class="foto-box-img-wrap">
+          <img class="foto-box-img" id="img-galeria-3" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700" alt="Foto dos Noivos 3">
+        </div>
+        <button class="btn-edit-inline" style="margin-top: 12px;" onclick="abrirSeletorGaleria(3)">Trocar Foto 3</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DATA, HORÁRIO & CONTAGEM REGRESSIVA -->
+  <section class="section-data" id="section-countdown-banner">
+    <div class="data-overlay"></div>
+    <div class="data-content reveal">
+      <div style="margin-bottom: 18px;">
+        <button class="btn-edit-inline" onclick="abrirSeletorCountdown()">Alterar Imagem de Fundo</button>
+      </div>
+
+      <div class="data-horario-texto">
+        <span id="txt-data-hora">10 de Julho de 2027 • 15:30</span>
+        <button class="btn-edit-inline" onclick="editarTexto('txt-data-hora')">Editar</button>
+      </div>
+
+      <div class="countdown-capsula" id="countdown">
+        <div class="countdown-card"><span class="countdown-val" id="dias">00</span><span class="countdown-lbl">Dias</span></div>
+        <div class="countdown-card"><span class="countdown-val" id="horas">00</span><span class="countdown-lbl">Horas</span></div>
+        <div class="countdown-card"><span class="countdown-val" id="minutos">00</span><span class="countdown-lbl">Minutos</span></div>
+        <div class="countdown-card"><span class="countdown-val" id="segundos">00</span><span class="countdown-lbl">Segundos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. LOCALIZAÇÃO -->
+  <section class="section-local reveal">
+    <h2 class="section-titulo">
+      <span id="txt-local-titulo">Local da Celebração</span>
+      <button class="btn-edit-inline" onclick="editarTexto('txt-local-titulo')">Editar</button>
+    </h2>
+    <div class="ornamento-editorial">◇</div>
+    <p class="section-subtitulo">
+      <span id="txt-local-sub">Preparamos um refúgio acolhedor cercado pela natureza para este momento especial.</span>
+      <button class="btn-edit-inline" onclick="editarTexto('txt-local-sub')">Editar</button>
+    </p>
+
+    <div class="map-frame">
+      <iframe id="iframe-mapa" src="https://maps.google.com/maps?q=Joaquim+Egidio+Campinas&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+    </div>
+
+    <div class="endereco-card">
+      <strong>Endereço:</strong> <span id="txt-local-endereco">Estrada das Palmeiras, 1200 - Joaquim Egídio, Campinas - SP</span>
+      <button class="btn-edit-inline" onclick="editarTexto('txt-local-endereco')">Editar</button>
+      <div style="margin-top: 10px;">
+        <button class="btn-edit-inline" id="btn-admin-mapa" onclick="editarEmbedMapa()">Trocar Embed do Google Maps</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. INFORMAÇÕES IMPORTANTES -->
+  <section class="section-info reveal">
+    <div style="text-align: center;">
+      <h2 class="section-titulo">
+        <span id="txt-info-titulo">Informações Importantes</span>
+        <button class="btn-edit-inline" onclick="editarTexto('txt-info-titulo')">Editar</button>
+      </h2>
+      <div class="ornamento-editorial">◇</div>
+      <p class="section-subtitulo">Orientações para que você aproveite cada instante com conforto.</p>
+    </div>
+
+    <div class="info-horizontal-container">
+      <div class="info-coluna">
+        <div class="info-header">
+          <svg class="svg-icon" viewBox="0 0 24 24">
+            <path d="M12 4a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V9l8.4 5.6A2 2 0 0 1 22 16.3v1.7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-1.7a2 2 0 0 1 .6-1.7L11 9V7.73A2 2 0 0 1 10 6a2 2 0 0 1 2-2z"/>
+          </svg>
+          <h3>
+            <span id="txt-traje-titulo">Traje Esporte Fino</span>
+            <button class="btn-edit-inline" onclick="editarTexto('txt-traje-titulo')">Editar</button>
+          </h3>
+        </div>
+        <p>
+          <span id="txt-traje-desc">Vista-se de maneira elegante e confortável. Devido ao gramado e áreas verdes, sugerimos evitar saltos excessivamente finos.</span>
+          <button class="btn-edit-inline" onclick="editarTexto('txt-traje-desc')">Editar</button>
+        </p>
+      </div>
+
+      <div class="info-coluna">
+        <div class="info-header">
+          <svg class="svg-icon" viewBox="0 0 24 24">
+            <path d="M11 20A7 7 0 0 1 4 13C4 7 11 3 20 3c0 9-4 16-9 17z"/>
+            <path d="M4 13c5 0 9 4 9 7"/>
+          </svg>
+          <h3>
+            <span id="txt-clima-titulo">Clima & Natureza</span>
+            <button class="btn-edit-inline" onclick="editarTexto('txt-clima-titulo')">Editar</button>
+          </h3>
+        </div>
+        <p>
+          <span id="txt-clima-desc">Estaremos em pleno inverno, celebrando ao ar livre sob a brisa fresca da criação de Deus. Recomendamos trazer um agasalho elegante para desfrutar da recepção sem frio.</span>
+          <button class="btn-edit-inline" onclick="editarTexto('txt-clima-desc')">Editar</button>
+        </p>
+      </div>
+
+      <div class="info-coluna">
+        <div class="info-header">
+          <svg class="svg-icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <h3>
+            <span id="txt-aviso-titulo">Pontualidade</span>
+            <button class="btn-edit-inline" onclick="editarTexto('txt-aviso-titulo')">Editar</button>
+          </h3>
+        </div>
+        <p>
+          <span id="txt-aviso-desc">Pedimos a gentileza de chegar com antecedência às 15:30. Com o início da cerimônia, os portões de acesso interno serão fechados por respeito ao momento solene.</span>
+          <button class="btn-edit-inline" onclick="editarTexto('txt-aviso-desc')">Editar</button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONFIRMAÇÃO DE PRESENÇA (RSVP CHAMADA) -->
+  <section class="section-rsvp-call reveal">
+    <div class="rsvp-box-call">
+      <div class="prazo-tag">
+        <span id="txt-rsvp-prazo">Favor confirmar até 10 de Junho de 2027</span>
+        <button class="btn-edit-inline" onclick="editarTexto('txt-rsvp-prazo')">Editar</button>
+      </div>
+      <h2 class="section-titulo">
+        <span id="txt-rsvp-titulo">Confirmação de Presença</span>
+        <button class="btn-edit-inline" onclick="editarTexto('txt-rsvp-titulo')">Editar</button>
+      </h2>
+      <div class="ornamento-editorial">◇</div>
+      <p class="section-subtitulo" style="margin-bottom: 34px;">
+        <span id="txt-rsvp-sub">Sua presença é insubstituível. Por favor, confirme a sua participação e da sua família.</span>
+        <button class="btn-edit-inline" onclick="editarTexto('txt-rsvp-sub')">Editar</button>
+      </p>
+
+      <button class="btn btn-primary" onclick="abrirModalRSVP()">Responder Confirmação</button>
+
+      <div style="margin-top: 20px;">
+        <button class="btn-edit-inline" id="btn-admin-pdf" onclick="document.getElementById('upload-pdf-convite').click()">
+          Atualizar PDF do Convite Oficial
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. LISTA DE PRESENTES -->
+  <section class="section-presentes reveal">
+    <div style="text-align: center;">
+      <h2 class="section-titulo">
+        <span id="txt-pres-titulo">Lista de Presentes</span>
+        <button class="btn-edit-inline" onclick="editarTexto('txt-pres-titulo')">Editar</button>
+      </h2>
+      <div class="ornamento-editorial">◇</div>
+      <p class="section-subtitulo">
+        <span id="txt-pres-sub">Contribua com cotas em dinheiro ou presenteie com o item físico.</span>
+        <button class="btn-edit-inline" onclick="editarTexto('txt-pres-sub')">Editar</button>
+      </p>
+    </div>
+
+    <div class="grid-cards" id="grid-cards"></div>
+  </section>
+
+  <!-- 10. MURAL DE RECADOS (COM BOTÃO DE EXCLUIR NO MODO NOIVOS) -->
+  <section class="section-mural-wrap" id="section-mural-wrap">
+    <div class="mural-overlay"></div>
+    <div class="mural-content reveal">
+      <div style="margin-bottom: 14px;">
+        <button class="btn-edit-inline" onclick="abrirSeletorMural()">Alterar Imagem de Fundo do Mural</button>
+      </div>
+
+      <h2 class="section-titulo">
+        <span id="txt-mural-titulo">Mural de Bênçãos & Recados</span>
+        <button class="btn-edit-inline" onclick="editarTexto('txt-mural-titulo')">Editar</button>
+      </h2>
+      <div class="ornamento-editorial">◇</div>
+      <p class="section-subtitulo">
+        <span id="txt-mural-sub">Deixe uma palavra carinhosa para guardarmos com carinho.</span>
+        <button class="btn-edit-inline" onclick="editarTexto('txt-mural-sub')">Editar</button>
+      </p>
+
+      <div class="mural-form">
+        <div class="form-group">
+          <label>Mensagem</label>
+          <textarea class="form-input" id="mural-input-msg" rows="3" placeholder="Escreva seu recado aos noivos..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Assinatura</label>
+          <input type="text" class="form-input" id="mural-input-autor" placeholder="Seu nome ou família">
+        </div>
+        <button class="btn btn-primary" style="width: 100%;" onclick="adicionarRecadoMural()">Publicar no Mural</button>
+      </div>
+
+      <div class="mural-grid" id="mural-grid"></div>
+    </div>
+  </section>
+
+  <!-- 11. MONOGRAMA DE ENCERRAMENTO (EM DESTAQUE) -->
+  <section class="section-monograma-fim reveal">
+    <div class="monograma-fim-img-wrap">
+      <img id="img-monograma-fim" class="monograma-fim-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Ccircle cx='160' cy='160' r='140' fill='none' stroke='%23c5a059' stroke-width='2'/%3E%3Ccircle cx='160' cy='160' r='128' fill='none' stroke='%23c5a059' stroke-width='0.8' stroke-dasharray='4 4'/%3E%3Ctext x='160' y='178' text-anchor='middle' font-family='Georgia,serif' font-size='76' fill='%231d3b2b'%3EM%26amp%3BP%3C/text%3E%3C/svg%3E" alt="Monograma Mariana & Pedro">
+    </div>
+    <div class="monograma-fim-legenda">Mariana & Pedro • 2027</div>
+    <div style="margin-top: 14px;">
+      <button class="btn-edit-inline" id="btn-admin-monograma" onclick="abrirSeletorMonograma()">Alterar Imagem do Monograma</button>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- MODAIS DE RSVP E PAGAMENTO                                                -->
+  <!-- ========================================================================= -->
+  <div class="modal-overlay" id="modal-rsvp">
+    <div class="modal-card">
+      <button class="modal-close" onclick="fecharModalRSVP()">&times;</button>
+      
+      <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--verde-profundo); margin-bottom: 4px;">
+        <span id="txt-modal-rsvp-titulo">Confirmar Presença</span>
+        <button class="btn-edit-inline" onclick="editarTexto('txt-modal-rsvp-titulo')">Editar</button>
+      </h3>
+      <p style="font-size: 0.85rem; color: var(--verde-medio); margin-bottom: 20px;">
+        <span id="txt-modal-rsvp-sub">Preencha os dados de quem irá celebrar este dia conosco.</span>
+        <button class="btn-edit-inline" onclick="editarTexto('txt-modal-rsvp-sub')">Editar</button>
+      </p>
+
+      <div id="rsvp-etapa-busca">
+        <div class="form-group">
+          <label>Informe o número de WhatsApp em que você recebeu o convite:</label>
+          <input type="tel" class="form-input input-whatsapp-mask" id="rsvp-input-tel-busca" placeholder="(xx) xxxxx-xxxx">
+          <small style="color: var(--cinza-editorial); font-size: 0.74rem; display: block; margin-top: 4px;">
+            Digite exatamente o número pelo qual você recebeu o convite dos noivos.
+          </small>
+        </div>
+        <button class="btn btn-primary" id="btn-buscar-familia-rsvp" style="width: 100%;" onclick="buscarConvidadosPorWhatsapp()">
+          Localizar Convite
+        </button>
+      </div>
+
+      <div id="rsvp-etapa-form" style="display: none;">
+        <div style="background: var(--verde-nevoa); border: 1px solid var(--borda-acetinada); padding: 12px 14px; border-radius: 4px; margin-bottom: 16px;">
+          <div style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 1px; color: var(--cinza-editorial);">Convite Localizado:</div>
+          <strong id="rsvp-display-familia" style="font-size: 1.1rem; color: var(--verde-profundo);">Família</strong>
+        </div>
+
+        <div class="form-group">
+          <label>Presença:</label>
+          <select class="form-input" id="rsvp-status-select">
+            <option value="Sim">Sim, compareceremos com alegria!</option>
+            <option value="Não">Infelizmente não poderemos comparecer</option>
+          </select>
+        </div>
+
+        <div class="form-sub-header">Selecione quem irá com você:</div>
+        <p style="font-size: 0.76rem; color: var(--cinza-editorial); margin-bottom: 12px;">
+          Marque os nomes das pessoas que você está confirmando agora:
+        </p>
+
+        <div id="rsvp-lista-membros-familia"></div>
+
+        <div class="form-group" style="margin-top: 18px;">
+          <label>Mensagem de Carinho aos Noivos:</label>
+          <textarea class="form-input" id="rsvp-msg-carinho" rows="2" placeholder="Deixe seus votos para Mariana & Pedro..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Necessita de algum recurso de acessibilidade?</label>
+          <select class="form-input" id="rsvp-acess-select" onchange="alternarAcessibilidade()">
+            <option value="Não">Não</option>
+            <option value="Sim">Sim</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="box-acess-especifica" style="display: none;">
+          <label>Qual recurso?</label>
+          <small style="display:block; color:var(--cinza-editorial); margin-bottom:4px; font-size:0.75rem;">
+            (Ex: assento próximo à cerimônia, acesso somente por rampa, etc.)
+          </small>
+          <input type="text" class="form-input" id="rsvp-acess-texto" placeholder="Descreva sua necessidade...">
+        </div>
+
+        <div class="form-group">
+          <label>Observações Gerais:</label>
+          <textarea class="form-input" id="rsvp-obs" rows="2" placeholder="Ex: Bebê de colo, restrição alimentar, etc."></textarea>
+        </div>
+
+        <button class="btn btn-primary" id="btn-salvar-rsvp" style="width: 100%; margin-top: 10px;" onclick="salvarRSVPFinal()">
+          Confirmar Presença da Família
+        </button>
+      </div>
+
+      <div id="rsvp-etapa-sucesso" style="display: none; text-align: center; padding: 24px 0;">
+        <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--verde-profundo); margin-bottom: 8px;">
+          Presença Confirmada!
+        </h4>
+        <p style="font-size: 0.9rem; color: var(--cinza-editorial); margin-bottom: 24px;">
+          Estamos muito felizes em celebrar este dia inesquecível ao seu lado. Acesse seu convite oficial abaixo:
+        </p>
+        <button class="btn btn-primary" style="width: 100%;" onclick="baixarPdfOficial()">Baixar Convite Oficial (PDF)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-pagamento">
+    <div class="modal-card">
+      <div id="pagamento-etapa-form">
+        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--verde-profundo); margin-bottom: 4px;">
+          <span id="txt-modal-pag-titulo">Presentear em Dinheiro</span>
+          <button class="btn-edit-inline" onclick="editarTexto('txt-modal-pag-titulo')">Editar</button>
+        </h3>
+        
+        <div style="background: var(--verde-nevoa); padding: 14px; border-radius: 4px; margin: 14px 0; font-size: 0.9rem; border: 1px solid var(--borda-acetinada);">
+          <div>Item: <strong id="modal-item-nome" style="color: var(--verde-profundo);">--</strong></div>
+          <div>Sua cota: <strong id="modal-cota-pct" style="color: var(--verde-profundo);">0%</strong> (<span id="modal-cota-val">R$ 0,00</span>)</div>
+        </div>
+
+        <div class="form-sub-header">Participantes da Contribuição</div>
+        <div id="lista-participantes-pagamento">
+          <div class="membro-linha">
+            <input type="text" class="form-input pagante-nome" placeholder="Nome Completo">
+            <input type="tel" class="form-input pagante-tel input-whatsapp-mask" style="max-width: 155px;" placeholder="(xx) xxxxx-xxxx">
+          </div>
+        </div>
+        <button class="btn-add-linha" onclick="adicionarLinhaPagante()">+ Adicionar Outra Pessoa Participante</button>
+
+        <div class="form-group" style="margin-top: 14px;">
+          <label>Mensagem Carinhosa</label>
+          <input type="text" class="form-input" id="modal-pag-msg" placeholder="Felicidades aos noivos!">
+        </div>
+
+        <label style="font-size: 0.78rem; letter-spacing: 0.8px; text-transform: uppercase; font-weight: 600; color: var(--verde-profundo);">Forma de Envio:</label>
+        <div class="payment-methods">
+          <button class="method-btn active" id="btn-tab-pix" onclick="selecionarMetodo('pix')">PIX Direto</button>
+          <button class="method-btn" id="btn-tab-cartao" onclick="selecionarMetodo('cartao')">Cartão de Crédito</button>
+        </div>
+
+        <div id="area-pix" style="display: block;">
+          <div style="background: var(--verde-nevoa); border: 1px solid var(--borda-acetinada); padding: 20px; border-radius: 4px; text-align: center;">
+            <div style="font-size: 0.75rem; letter-spacing: 1px; color: var(--cinza-editorial); text-transform: uppercase;">Valor da Cota:</div>
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; color: var(--verde-profundo); margin-bottom: 12px;" id="pix-valor-display">R$ 0,00</div>
+            
+            <div style="background: #ffffff; padding: 12px; border-radius: 6px; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 12px;">
+              <img id="img-qrcode-pix" src="" alt="QR Code PIX" style="width: 180px; height: 180px; display: block; margin: 0 auto;">
+            </div>
+            
+            <p style="font-size: 0.8rem; color: var(--cinza-editorial); margin-bottom: 12px;">
+              Escaneie o QR Code acima pelo app do seu banco ou copie o código abaixo:
+            </p>
+
+            <div style="display: flex; gap: 6px; margin-bottom: 6px;">
+              <input type="text" class="form-input" readonly id="pix-copia-cola" style="font-size: 0.80rem; background: #fff;">
+              <button class="btn btn-outline" style="padding: 0 16px; font-size: 0.78rem; white-space: nowrap;" onclick="copiarPixCopiaCola()">Copiar Código</button>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; align-items: center; margin-top: 6px;">
+              <button class="btn-edit-inline" onclick="editarChavePix()">Alterar Chave PIX dos Noivos</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="btn-concluir-pix" style="width: 100%; margin-top: 16px;" onclick="confirmarPix()">
+            Já realizei o pagamento via PIX
+          </button>
+        </div>
+
+        <div id="area-cartao" style="display: none;">
+          <p style="font-size: 0.85rem; color: var(--cinza-editorial); margin: 12px 0 14px; text-align: center;">
+            Você será direcionado para o ambiente seguro do Mercado Pago para parcelar no cartão.
+          </p>
+          <div style="background: #fffbeb; border: 1px solid #fef3c7; color: #92400e; padding: 10px; border-radius: 4px; font-size: 0.78rem; text-align: center; margin-bottom: 16px;">
+            ⚠️ <strong>Atenção:</strong> O parcelamento no cartão de crédito está sujeito aos juros da operadora.
+          </div>
+          <button class="btn btn-primary" id="btn-iniciar-cartao" style="width: 100%;" onclick="iniciarFluxoCartaoMercadoPago()">
+            Prosseguir para o Cartão
+          </button>
+        </div>
+
+        <button class="btn btn-cancel" style="width: 100%; margin-top: 12px;" onclick="desistirDoPresente()">
+          ✕ Desistir do presente / Cancelar
+        </button>
+      </div>
+
+      <div id="pagamento-etapa-espera" style="display: none; text-align: center; padding: 22px 10px;">
+        <div id="sub-espera-acao">
+          <div style="font-size: 2.2rem; margin-bottom: 8px;">💳</div>
+          <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 1.95rem; color: var(--verde-profundo); margin-bottom: 6px;">
+            Aguardando Confirmação
+          </h4>
+          <p style="font-size: 0.88rem; color: var(--cinza-editorial); line-height: 1.6; margin-bottom: 12px;">
+            Conclua o pagamento na aba do Mercado Pago. O sistema identifica a confirmação automaticamente e avança esta tela assim que for aprovado.
+          </p>
+          
+          <div class="mini-spinner"></div>
+          
+          <p style="font-size: 0.78rem; color: var(--verde-medio); margin-bottom: 14px;" id="txt-status-monitoramento">
+            Monitorando pagamento da operadora...
+          </p>
+
+          <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px; font-size: 0.78rem;" onclick="cliqueAcelerarChecagem()">
+            ⚡ Já paguei! Acelerar confirmação
+          </button>
+
+          <p style="font-size: 0.78rem; color: var(--cinza-editorial); margin-bottom: 18px;">
+            A aba do banco não abriu? <a href="#" id="link-reabrir-mercadopago" target="_blank" style="color: var(--verde-profundo); font-weight: 600; text-decoration: underline;">Reabrir checkout</a>
+          </p>
+
+          <button class="btn btn-cancel" style="width: 100%;" onclick="desistirDoPresente()">
+            ✕ Desistir do presente / Cancelar
+          </button>
+        </div>
+
+        <div id="sub-espera-falha" style="display: none; text-align: center;">
+          <div style="font-size: 2.2rem; color: #b45309; margin-bottom: 6px;">⏳</div>
+          <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--verde-profundo); margin-bottom: 6px;">
+            Pagamento não identificado
+          </h4>
+          <p style="font-size: 0.86rem; color: var(--cinza-editorial); line-height: 1.6; margin-bottom: 18px;">
+            O tempo de espera automático expirou (10 min). Se você efetuou o pagamento no cartão, envie o comprovante para nós pelo WhatsApp para confirmarmos o seu presente:
+          </p>
+
+          <a href="#" id="btn-contato-whatsapp-noivos" target="_blank" class="btn btn-primary" style="width: 100%; background: #25d366; border: none; text-decoration: none; margin-bottom: 12px; display: inline-block;">
+            💬 Enviar Comprovante no WhatsApp
+          </a>
+
+          <div>
+            <button class="btn-edit-inline" id="btn-admin-tel" onclick="editarTelefoneSuporteNoivos()">
+              Editar WhatsApp dos Noivos
+            </button>
+          </div>
+
+          <button class="btn btn-secondary" style="width: 100%; margin-top: 12px;" onclick="fecharModalPagamento()">
+            Fechar Janela
+          </button>
+        </div>
+      </div>
+
+      <div id="pagamento-etapa-sucesso" style="display: none; text-align: center; padding: 20px 0;">
+        <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--verde-profundo); margin-bottom: 10px;">
+          <span id="txt-agradecimento-titulo">Muito Obrigado pelo Presente!</span>
+          <button class="btn-edit-inline" onclick="editarTexto('txt-agradecimento-titulo')">Editar</button>
+        </h4>
+        <p style="font-size: 0.95rem; color: var(--cinza-editorial); line-height: 1.85; margin-bottom: 24px;">
+          <span id="txt-agradecimento-corpo">Ficamos imensamente felizes com seu carinho e generosidade. Saber que você está construindo esse sonho junto conosco torna tudo ainda mais especial e inesquecível!</span>
+          <button class="btn-edit-inline" onclick="editarTexto('txt-agradecimento-corpo')">Editar</button>
+        </p>
+        <button class="btn btn-primary" style="width: 100%;" onclick="fecharModalPagamento()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-fisico">
+    <div class="modal-card">
+      <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--verde-profundo); margin-bottom: 4px;">
+        <span id="txt-modal-fisico-titulo">Presente Físico</span>
+        <button class="btn-edit-inline" onclick="editarTexto('txt-modal-fisico-titulo')">Editar</button>
+      </h3>
+
+      <div style="background: var(--verde-nevoa); padding: 14px; border-radius: 4px; margin: 12px 0; font-size: 0.9rem; border: 1px solid var(--borda-acetinada);">
+        <div>Item: <strong id="fisico-item-nome" style="color: var(--verde-profundo);">--</strong></div>
+        <div style="margin-top: 4px; color: var(--cinza-editorial); font-size: 0.85rem;">
+          Você assume o compromisso de adquirir o presente e providenciar a entrega aos noivos.
+        </div>
+      </div>
+
+      <div class="form-sub-header">Participantes do Presente</div>
+      <div id="lista-participantes-fisico">
+        <div class="membro-linha">
+          <input type="text" class="form-input fisico-nome" placeholder="Nome Completo">
+          <input type="tel" class="form-input fisico-tel input-whatsapp-mask" style="max-width: 155px;" placeholder="(xx) xxxxx-xxxx">
+        </div>
+      </div>
+      <button class="btn-add-linha" onclick="adicionarLinhaFisico()">+ Adicionar Outra Pessoa Participante</button>
+
+      <div class="form-group" style="margin-top: 14px;">
+        <label>Mensagem Carinhosa aos Noivos</label>
+        <input type="text" class="form-input" id="fisico-msg" placeholder="Deixe seus votos de carinho...">
+      </div>
+
+      <div style="background: #ffffff; border: 1px dashed var(--borda-fina); border-radius: 4px; padding: 16px; margin: 18px 0; font-size: 0.85rem;">
+        <strong style="color: var(--verde-profundo);">Instruções & Endereço para Entrega:</strong>
+        <p style="margin-top: 4px; color: var(--cinza-editorial);">
+          <span id="txt-fisico-instrucoes">Você pode nos entregar pessoalmente ou solicitar o envio da compra direto para o nosso endereço:</span>
+          <button class="btn-edit-inline" onclick="editarTexto('txt-fisico-instrucoes')">Editar</button>
+        </p>
+        <p style="margin-top: 6px; font-weight: 600; color: var(--verde-profundo);">
+          <span id="txt-fisico-endereco">Rua dos Noivos, 123, Apto 45 - Cambuí, Campinas - SP, CEP: 13024-000</span>
+          <button class="btn-edit-inline" onclick="editarTexto('txt-fisico-endereco')">Editar</button>
+        </p>
+      </div>
+
+      <button class="btn btn-primary" id="btn-confirmar-fisico-etapa1" style="width: 100%; margin-bottom: 10px;" onclick="iniciarConfirmacaoFisico()">
+        Confirmar Compromisso & Acessar Loja
+      </button>
+
+      <button class="btn btn-cancel" style="width: 100%;" onclick="fecharModalFisico()">
+        ✕ Desistir do presente / Cancelar
+      </button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-aviso-fisico" style="z-index: 2600;">
+    <div class="modal-card" style="text-align: center; max-width: 490px;">
+      <div style="font-size: 2.6rem; color: var(--champagne-gold); margin-bottom: 8px;">🎁</div>
+      <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; color: var(--verde-profundo); margin-bottom: 12px; line-height: 1.2;">
+        Compromisso de Presente
+      </h3>
+      <p style="font-size: 0.92rem; color: var(--cinza-editorial); line-height: 1.8; margin-bottom: 22px;">
+        Ao prosseguir, <strong>vamos considerar este presente como dado por você</strong> e o item será marcado como 100% concluído em nossa lista.<br><br>
+        Caso futuramente você queira desistir ou trocar de presente, <strong>por favor entre em contato diretamente conosco</strong> para liberarmos o item novamente.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button class="btn btn-primary" id="btn-prosseguir-loja-fisico" onclick="efetivarCompromissoFisico()">
+          ✓ Entendido, prosseguir para o site parceiro
+        </button>
+        <button class="btn btn-secondary" onclick="voltarParaOutroPresenteFisico()">
+          Escolher outro presente
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO CENTRALIZADA COM HTTPS
+    // =========================================================================
+    const N8N_DOMINIO_HTTPS = "https://webhook-pedro.duckdns.org";
+    const CONFIG_N8N_URL_PRESENTES = `https://webhook-pedro.duckdns.org/webhook/presentes`;
+    const CONFIG_N8N_URL_PAGAMENTO = `https://webhook-pedro.duckdns.org/webhook/pagamento`;
+    const CONFIG_N8N_URL_CRIAR_CARTAO = `https://webhook-pedro.duckdns.org/webhook/gerar-link-cartao`;
+    const CONFIG_N8N_URL_STATUS = `https://webhook-pedro.duckdns.org/webhook/status-pagamento`;
+
+    const CONFIG_N8N_URL_BUSCA_RSVP = `https://webhook-pedro.duckdns.org/webhook/buscar-convidados`;
+    const CONFIG_N8N_URL_SALVAR_RSVP = `https://webhook-pedro.duckdns.org/webhook/salvar-rsvp`;
+
+    // =========================================================================
+    // 0. INTRODUÇÃO POR VÍDEO
+    // =========================================================================
+    let videoJaIniciado = false;
+
+    function iniciarReproducaoVideoIntro() {
+      const video = document.getElementById('intro-video-element');
+      const hint = document.getElementById('video-play-hint');
+
+      if (video.error) {
+        finalizarAberturaIntro();
+        return;
+      }
+      if (videoJaIniciado) return;
+
+      if (hint) hint.style.opacity = '0';
+      videoJaIniciado = true;
+      video.muted = false;
+
+      video.onended = () => {
+        finalizarAberturaIntro();
+      };
+
+      const tentarPlay = video.play();
+      if (tentarPlay && typeof tentarPlay.catch === 'function') {
+        tentarPlay.catch(err => {
+          console.warn("Reprodução com áudio bloqueada, tentando mutado:", err);
+          video.muted = true;
+          const tentarMutado = video.play();
+          if (tentarMutado && typeof tentarMutado.catch === 'function') {
+            tentarMutado.catch(() => {
+              videoJaIniciado = false;
+              finalizarAberturaIntro();
+            });
+          }
+        });
+      }
+    }
+
+    function finalizarAberturaIntro() {
+      const screen = document.getElementById('video-intro-screen');
+      screen.classList.add('desaparecer');
+      document.body.classList.remove('envelope-bloqueado');
+      ativarScrollReveal();
+    }
+
+    // =========================================================================
+    // MÁSCARA AUTOMÁTICA DE WHATSAPP
+    // =========================================================================
+    function aplicarMascaraTelefone(input) {
+      input.addEventListener('input', (e) => {
+        let val = e.target.value.replace(/\D/g, "");
+        if (val.length > 11) val = val.substring(0, 11);
+
+        if (val.length > 10) {
+          e.target.value = `(${val.substring(0, 2)}) ${val.substring(2, 7)}-${val.substring(7, 11)}`;
+        } else if (val.length > 6) {
+          e.target.value = `(${val.substring(0, 2)}) ${val.substring(2, 6)}-${val.substring(6, 10)}`;
+        } else if (val.length > 2) {
+          e.target.value = `(${val.substring(0, 2)}) ${val.substring(2)}`;
+        } else if (val.length > 0) {
+          e.target.value = `(${val}`;
+        } else {
+          e.target.value = '';
+        }
+      });
+    }
+
+    function inicializarMascarasWhatsApp() {
+      document.querySelectorAll('.input-whatsapp-mask').forEach(input => {
+        if (!input.dataset.maskInitialized) {
+          aplicarMascaraTelefone(input);
+          input.dataset.maskInitialized = "true";
+        }
+      });
+    }
+
+    // =========================================================================
+    // 1. MODO NOIVOS + SINCRONIZAÇÃO PERMANENTE NA CLOUDFLARE (R2)
+    // =========================================================================
+    const MODO_OFFLINE_FILE = window.location.protocol === 'file:';
+    let modoNoivosAtivo = false;
+    let senhaNoivosSessao = '';
+    let estadoNuvem = { textos: {}, midias: {}, config: {} };
+    let campoUploadPendente = null;
+    let tituloUploadPendente = '';
+    let videoSrcAtual = '';
+    let toastTimer = null;
+
+    function mostrarToastNuvem(texto, persistente = false) {
+      const toast = document.getElementById('cloud-toast');
+      if (!toast) return;
+      toast.textContent = texto;
+      toast.classList.add('visivel');
+      if (toastTimer) clearTimeout(toastTimer);
+      if (!persistente) {
+        toastTimer = setTimeout(() => toast.classList.remove('visivel'), 3200);
+      }
+    }
+
+    function ocultarToastNuvem() {
+      const toast = document.getElementById('cloud-toast');
+      if (toast) toast.classList.remove('visivel');
+    }
+
+    function ehTelaMobile() {
+      return window.innerWidth <= 768 || (window.matchMedia && window.matchMedia('(orientation: portrait)').matches);
+    }
+
+    async function alternarModoNoivos() {
+      if (modoNoivosAtivo) {
+        modoNoivosAtivo = false;
+        senhaNoivosSessao = '';
+        atualizarBotoesAdmin();
+        renderizarMural();
+        mostrarToastNuvem("Modo Convidado ativo.");
+        return;
+      }
+
+      const tentativa = prompt("Digite a senha de acesso dos Noivos:");
+      if (tentativa === null) return;
+
+      if (MODO_OFFLINE_FILE) {
+        alert("Você abriu o arquivo local (file://). Para salvar permanentemente para todos, abra pelo link do site na Cloudflare Pages.");
+        return;
+      }
+
+      try {
+        mostrarToastNuvem("Verificando acesso...", true);
+        const resp = await fetch('/api/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ senha: tentativa })
+        });
+        ocultarToastNuvem();
+
+        if (resp.ok) {
+          modoNoivosAtivo = true;
+          senhaNoivosSessao = tentativa;
+          atualizarBotoesAdmin();
+          renderizarMural();
+          mostrarToastNuvem("Modo Noivos ativo! Alterações salvas na nuvem para todos.");
+        } else {
+          alert("Senha incorreta!");
+        }
+      } catch (err) {
+        ocultarToastNuvem();
+        alert("Não foi possível validar o acesso na Cloudflare. Verifique se o site está publicado no Cloudflare Pages.");
+      }
+    }
+
+    function atualizarBotoesAdmin() {
+      const btn = document.getElementById('btn-admin-modo');
+      const botoes = document.querySelectorAll('.btn-edit-inline');
+      btn.innerText = modoNoivosAtivo ? 'Modo Noivos Ativo' : 'Modo Convidado';
+      btn.classList.toggle('ativo', modoNoivosAtivo);
+      botoes.forEach(b => b.style.display = modoNoivosAtivo ? 'inline-block' : 'none');
+    }
+
+    async function salvarEstadoNuvem(patch, mensagemSucesso = "Salvo permanentemente para todos!") {
+      if (patch.textos) Object.assign(estadoNuvem.textos, patch.textos);
+      if (patch.midias) Object.assign(estadoNuvem.midias, patch.midias);
+      if (patch.config) Object.assign(estadoNuvem.config, patch.config);
+
+      if (MODO_OFFLINE_FILE) {
+        alert("Modo prévia local: publique na Cloudflare Pages para salvar permanentemente.");
+        return false;
+      }
+
+      try {
+        mostrarToastNuvem("Salvando na nuvem...", true);
+        const resp = await fetch('/api/state', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Password': senhaNoivosSessao
+          },
+          body: JSON.stringify(patch)
+        });
+        const dados = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          ocultarToastNuvem();
+          alert("Erro ao salvar na Cloudflare: " + (dados.error || resp.status));
+          return false;
+        }
+        mostrarToastNuvem(mensagemSucesso);
+        return true;
+      } catch (err) {
+        ocultarToastNuvem();
+        alert("Erro de conexão ao salvar na Cloudflare.");
+        return false;
+      }
+    }
+
+    async function carregarEstadoNuvem() {
+      if (MODO_OFFLINE_FILE) {
+        carregarTextos();
+        carregarImagens();
+        return;
+      }
+      try {
+        const resp = await fetch('/api/state', { cache: 'no-store' });
+        if (resp.ok) {
+          const dados = await resp.json();
+          estadoNuvem = {
+            textos: dados.textos || {},
+            midias: dados.midias || {},
+            config: dados.config || {}
+          };
+        }
+      } catch (err) {
+        console.warn("Usando configurações padrão (API /api/state indisponível):", err);
+      }
+      carregarTextos();
+      carregarImagens();
+    }
+
+    // =========================================================================
+    // 2. TEXTOS EDITÁVEIS E CONFIGURAÇÕES GLOBAIS
+    // =========================================================================
+    function carregarTextos() {
+      const chaves = [
+        'txt-versiculo', 'txt-versiculo-ref', 'txt-msg-titulo', 'txt-msg-corpo',
+        'txt-data-hora', 'txt-local-titulo', 'txt-local-sub', 'txt-local-endereco',
+        'txt-info-titulo', 'txt-traje-titulo', 'txt-traje-desc', 'txt-clima-titulo',
+        'txt-clima-desc', 'txt-aviso-titulo', 'txt-aviso-desc', 'txt-rsvp-prazo',
+        'txt-rsvp-titulo', 'txt-rsvp-sub', 'txt-pres-titulo', 'txt-pres-sub',
+        'txt-mural-titulo', 'txt-mural-sub',
+        'txt-modal-rsvp-titulo', 'txt-modal-rsvp-sub', 'txt-modal-pag-titulo',
+        'txt-modal-fisico-titulo', 'txt-fisico-instrucoes', 'txt-fisico-endereco',
+        'txt-agradecimento-titulo', 'txt-agradecimento-corpo'
+      ];
+
+      chaves.forEach(k => {
+        const salvo = estadoNuvem.textos[k];
+        if (salvo && document.getElementById(k)) {
+          document.getElementById(k).innerText = salvo;
+        }
+      });
+
+      const mapaSalvo = estadoNuvem.config.mapa_url;
+      if (mapaSalvo && document.getElementById('iframe-mapa')) {
+        document.getElementById('iframe-mapa').src = mapaSalvo;
+      }
+    }
+
+    async function editarTexto(elementoId) {
+      const el = document.getElementById(elementoId);
+      const novo = prompt("Digite o novo texto:", el.innerText);
+      if (novo && novo.trim() !== "") {
+        const limpo = novo.trim();
+        el.innerText = limpo;
+        await salvarEstadoNuvem({ textos: { [elementoId]: limpo } }, "Texto atualizado para todos!");
+      }
+    }
+
+    function obterChavePixAtual() {
+      return estadoNuvem.config.chave_pix || "+5519994495924";
+    }
+
+    async function editarChavePix() {
+      const chaveAtual = obterChavePixAtual();
+      const tipo = prompt("Qual o tipo da sua chave PIX?\n1 - Celular\n2 - E-mail\n3 - CPF / CNPJ\n4 - Chave Aleatória", "1");
+      if (!tipo) return;
+
+      let novaChave = prompt("Digite a sua chave PIX:", chaveAtual);
+      if (!novaChave || novaChave.trim() === "") return;
+      novaChave = novaChave.trim();
+
+      if (tipo === "1") {
+        let digitos = novaChave.replace(/\D/g, "");
+        if (!digitos.startsWith("55")) digitos = "55" + digitos;
+        novaChave = "+" + digitos;
+      }
+      await salvarEstadoNuvem({ config: { chave_pix: novaChave } }, `Chave PIX atualizada: ${novaChave}`);
+      if (itemSelecionado) atualizarAreaPix(cotaFinalReais);
+    }
+
+    async function editarEmbedMapa() {
+      const atual = document.getElementById('iframe-mapa').src;
+      const novo = prompt("Cole a URL do embed do mapa (src do iframe):", atual);
+      if (novo && novo.trim() !== "") {
+        const limpo = novo.trim();
+        document.getElementById('iframe-mapa').src = limpo;
+        await salvarEstadoNuvem({ config: { mapa_url: limpo } }, "Mapa atualizado para todos!");
+      }
+    }
+
+    // =========================================================================
+    // 3. GERENCIAMENTO DE MÍDIAS (CELULAR VS PC + UPLOAD DIRETO PRO R2)
+    // =========================================================================
+    const videoPadraoMobile = "https://github.com/pedroanjosdomingues-cpu/arquivos_sites/raw/refs/heads/main/Convite_Mariana_e_Pedro.mp4";
+    const videoPadraoPC = "";
+    const capaPadraoMobile = 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200';
+    const capaPadraoPC = 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1800';
+    const countdownPadrao = 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1600';
+    const muralPadrao = 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1600';
+    const monogramaPadrao = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Ccircle cx='160' cy='160' r='140' fill='none' stroke='%23c5a059' stroke-width='2'/%3E%3Ccircle cx='160' cy='160' r='128' fill='none' stroke='%23c5a059' stroke-width='0.8' stroke-dasharray='4 4'/%3E%3Ctext x='160' y='178' text-anchor='middle' font-family='Georgia,serif' font-size='76' fill='%231d3b2b'%3EM%26amp%3BP%3C/text%3E%3C/svg%3E";
+
+    function aplicarCapaEVideosResponsivos(forcarRecargaVideo = false) {
+      const m = estadoNuvem.midias || {};
+      const mobile = ehTelaMobile();
+
+      // Capa dedicada por dispositivo (com fallback inteligente para nunca ficar sem imagem)
+      const capaEscolhida = mobile
+        ? (m.foto_capa_mobile || m.foto_capa_pc || capaPadraoMobile)
+        : (m.foto_capa_pc || m.foto_capa_mobile || capaPadraoPC);
+      document.getElementById('cover-section').style.backgroundImage = `url('${capaEscolhida}')`;
+
+      // Vídeo de abertura dedicado por dispositivo (Celular vertical vs PC horizontal)
+      const videoEl = document.getElementById('intro-video-element');
+      if (!videoEl) return;
+
+      const temVideoPC = Boolean(m.video_intro_pc || videoPadraoPC);
+      const videoEscolhido = mobile
+        ? (m.video_intro_mobile || videoPadraoMobile || m.video_intro_pc || videoPadraoPC)
+        : (m.video_intro_pc || videoPadraoPC || m.video_intro_mobile || videoPadraoMobile);
+
+      // Se estamos no PC mas ainda usando fallback do vídeo vertical de celular, usa contain para não cortar!
+      const usandoVideoVerticalNoPC = (!mobile && !temVideoPC);
+      videoEl.classList.toggle('modo-contain', usandoVideoVerticalNoPC);
+
+      if ((!videoJaIniciado || forcarRecargaVideo) && videoEscolhido && videoSrcAtual !== videoEscolhido) {
+        videoSrcAtual = videoEscolhido;
+        videoEl.onerror = () => {
+          console.warn("Vídeo de abertura indisponível; liberando acesso ao site.");
+          const hint = document.getElementById('video-play-hint');
+          if (hint) hint.textContent = 'Toque para entrar no convite';
+        };
+        videoEl.src = videoEscolhido;
+        videoEl.load();
+      }
+    }
+
+    function carregarImagens(forcarRecargaVideo = false) {
+      const m = estadoNuvem.midias || {};
+      aplicarCapaEVideosResponsivos(forcarRecargaVideo);
+
+      const monoSalvo = m.imagem_monograma || monogramaPadrao;
+      document.getElementById('img-monograma-fim').src = monoSalvo;
+
+      const countSalvo = m.foto_countdown || countdownPadrao;
+      document.getElementById('section-countdown-banner').style.backgroundImage = `url('${countSalvo}')`;
+
+      const muralSalvo = m.foto_mural || muralPadrao;
+      document.getElementById('section-mural-wrap').style.backgroundImage = `url('${muralSalvo}')`;
+
+      for (let i = 1; i <= 3; i++) {
+        const fotoSalva = m[`foto_galeria_${i}`];
+        if (fotoSalva) {
+          document.getElementById(`img-galeria-${i}`).src = fotoSalva;
+        }
+      }
+    }
+
+    window.addEventListener('resize', () => aplicarCapaEVideosResponsivos(false));
+
+    async function abrirSeletorMidia(campo, titulo, accept) {
+      const escolha = confirm(`${titulo}\n\nClique em [OK] para subir um arquivo do seu PC/Celular para a nuvem (permanente para todos) ou [Cancelar] para colar um link/URL direta.`);
+      if (escolha) {
+        campoUploadPendente = campo;
+        tituloUploadPendente = titulo;
+        const input = document.getElementById('upload-midia-nuvem');
+        input.value = '';
+        input.accept = accept || '*/*';
+        input.click();
+      } else {
+        const atual = (estadoNuvem.midias && estadoNuvem.midias[campo]) || '';
+        const link = prompt(`Cole o link HTTPS direto para ${titulo}:`, atual);
+        if (link && link.trim() !== "") {
+          const ok = await salvarEstadoNuvem({ midias: { [campo]: link.trim() } }, `${titulo} atualizado para todos!`);
+          if (ok) carregarImagens(campo.startsWith('video_'));
+        }
+      }
+    }
+
+    async function enviarArquivoParaCloudflare(campo, arquivo, titulo) {
+      if (MODO_OFFLINE_FILE) {
+        alert("Para enviar arquivos para a Cloudflare, abra o site publicado no Cloudflare Pages.");
+        return false;
+      }
+
+      const mb = (arquivo.size / (1024 * 1024)).toFixed(1);
+      if (arquivo.size > 95 * 1024 * 1024) {
+        alert(`Arquivo muito grande (${mb} MB). O limite por envio na Cloudflare é de 95 MB.`);
+        return false;
+      }
+
+      const fd = new FormData();
+      fd.append('campo', campo);
+      fd.append('arquivo', arquivo);
+
+      try {
+        mostrarToastNuvem(`Enviando ${titulo} (${mb} MB) para a nuvem...`, true);
+        const resp = await fetch('/api/upload', {
+          method: 'POST',
+          headers: { 'X-Admin-Password': senhaNoivosSessao },
+          body: fd
+        });
+        const dados = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          ocultarToastNuvem();
+          alert("Erro no upload: " + (dados.error || resp.status));
+          return false;
+        }
+        estadoNuvem.midias[campo] = dados.url;
+        mostrarToastNuvem(`${titulo} salvo na nuvem para todos!`);
+        carregarImagens(campo.startsWith('video_'));
+        return true;
+      } catch (err) {
+        ocultarToastNuvem();
+        alert("Falha de rede ao enviar arquivo para a Cloudflare.");
+        return false;
+      }
+    }
+
+    async function processarUploadMidiaNuvem(e) {
+      const arq = e.target.files[0];
+      if (!arq || !campoUploadPendente) return;
+      await enviarArquivoParaCloudflare(campoUploadPendente, arq, tituloUploadPendente || campoUploadPendente);
+      campoUploadPendente = null;
+      e.target.value = '';
+    }
+
+    // Wrappers compatíveis com os botões já existentes no HTML
+    function abrirSeletorMonograma() { abrirSeletorMidia('imagem_monograma', 'Imagem do Monograma', 'image/*'); }
+    function abrirSeletorCountdown() { abrirSeletorMidia('foto_countdown', 'Foto do Contador', 'image/*'); }
+    function abrirSeletorMural() { abrirSeletorMidia('foto_mural', 'Fundo do Mural', 'image/*'); }
+    function abrirSeletorGaleria(indice) { abrirSeletorMidia(`foto_galeria_${indice}`, `Foto ${indice} da Galeria`, 'image/*'); }
+
+    // 4. CONTAGEM REGRESSIVA
+    const dataCasamento = new Date('2027-07-10T15:30:00').getTime();
+
+    function atualizarContador() {
+      const agora = new Date().getTime();
+      const distancia = dataCasamento - agora;
+
+      if (distancia < 0) {
+        document.getElementById('countdown').innerHTML = "<span style='font-size:2rem; color:#fff;'>O grande dia chegou!</span>";
+        return;
+      }
+
+      const d = Math.floor(distancia / (1000 * 60 * 60 * 24));
+      const h = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((distancia % (1000 * 60)) / 1000);
+
+      document.getElementById('dias').innerText = String(d).padStart(2, '0');
+      document.getElementById('horas').innerText = String(h).padStart(2, '0');
+      document.getElementById('minutos').innerText = String(m).padStart(2, '0');
+      document.getElementById('segundos').innerText = String(s).padStart(2, '0');
+    }
+    setInterval(atualizarContador, 1000);
+    atualizarContador();
+
+    // 5. CHUVA DE PRATA
+    let confettiAnimationFrame = null;
+
+    function dispararConfetesPrata() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.style.display = 'block';
+
+      const particulas = [];
+      const numParticulas = 350;
+      const tonsPrata = ['#f8fafc', '#ffffff', '#e2e8f0', '#cbd5e1', '#94a3b8', '#b0bec5', '#eceff1'];
+
+      for (let i = 0; i < numParticulas; i++) {
+        particulas.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height * 1.5,
+          size: Math.random() * 8 + 4,
+          speedY: Math.random() * 5 + 3,
+          speedX: (Math.random() - 0.5) * 4,
+          color: tonsPrata[Math.floor(Math.random() * tonsPrata.length)],
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 8,
+          opacity: 1
+        });
+      }
+
+      let frameCount = 0;
+      function animar() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let ativas = 0;
+
+        particulas.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rotation += p.rotationSpeed;
+
+          if (frameCount > 160) p.opacity -= 0.012;
+
+          if (p.opacity > 0 && p.y < canvas.height + 30) {
+            ativas++;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.opacity);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.75);
+            ctx.restore();
+          }
+        });
+
+        frameCount++;
+        if (ativas > 0 && frameCount < 320) {
+          confettiAnimationFrame = requestAnimationFrame(animar);
+        } else {
+          cancelAnimationFrame(confettiAnimationFrame);
+          canvas.style.display = 'none';
+        }
+      }
+
+      if (confettiAnimationFrame) cancelAnimationFrame(confettiAnimationFrame);
+      animar();
+    }
+
+    // =========================================================================
+    // 6. GESTÃO DO RSVP FAMILIAR
+    // =========================================================================
+    let membrosFamiliaCarregados = [];
+    let nomeFamiliaAtual = "";
+
+    function abrirModalRSVP() {
+      document.getElementById('modal-rsvp').style.display = 'flex';
+      document.getElementById('rsvp-etapa-busca').style.display = 'block';
+      document.getElementById('rsvp-etapa-form').style.display = 'none';
+      document.getElementById('rsvp-etapa-sucesso').style.display = 'none';
+      document.getElementById('rsvp-input-tel-busca').value = '';
+      inicializarMascarasWhatsApp();
+    }
+
+    function fecharModalRSVP() {
+      document.getElementById('modal-rsvp').style.display = 'none';
+    }
+
+    function alternarAcessibilidade() {
+      const val = document.getElementById('rsvp-acess-select').value;
+      document.getElementById('box-acess-especifica').style.display = (val === 'Sim') ? 'block' : 'none';
+    }
+
+    async function processarUploadPdf(e) {
+      const arq = e.target.files[0];
+      if (arq) {
+        await enviarArquivoParaCloudflare('pdf_convite', arq, 'PDF do Convite Oficial');
+        e.target.value = '';
+      }
+    }
+
+    function baixarPdfOficial() {
+      const pdf = estadoNuvem.midias && estadoNuvem.midias.pdf_convite;
+      if (pdf) {
+        const a = document.createElement('a');
+        a.href = pdf;
+        a.target = '_blank';
+        a.download = 'Convite_Oficial_Mariana_e_Pedro.pdf';
+        a.click();
+      } else {
+        alert("Convite Oficial gerado!\n\n(Os noivos podem subir o PDF oficial completo a qualquer momento no Modo Noivos).");
+      }
+    }
+
+    async function buscarConvidadosPorWhatsapp() {
+      const tel = document.getElementById('rsvp-input-tel-busca').value;
+      const telDigitos = tel.replace(/\D/g, "");
+
+      if (telDigitos.length < 10) {
+        alert("Por favor, digite o número completo do seu WhatsApp com DDD.");
+        return;
+      }
+
+      const btn = document.getElementById('btn-buscar-familia-rsvp');
+      btn.innerText = "Consultando convite...";
+      btn.disabled = true;
+
+      try {
+        const resposta = await fetch(`${CONFIG_N8N_URL_BUSCA_RSVP}?telefone=${encodeURIComponent(tel)}`);
+        if (!resposta.ok) throw new Error("Erro ao consultar convidados");
+
+        const dados = await resposta.json();
+
+        if (!dados || dados.length === 0) {
+          alert("Não encontramos nenhum convite associado a este número de WhatsApp. Por favor, verifique se digitou o mesmo número pelo qual você recebeu o convite dos noivos!");
+          return;
+        }
+
+        membrosFamiliaCarregados = dados;
+        nomeFamiliaAtual = dados[0].Familia || "Sua Família";
+
+        const convidadoDoNumero = dados.find(m => {
+          const t = String(m.Whatsapp || '').replace(/\D/g, '');
+          return t && t === telDigitos;
+        });
+
+        const statusAnterior = convidadoDoNumero ? convidadoDoNumero["Confirmação"] : dados[0]["Confirmação"];
+
+        if (statusAnterior && (statusAnterior.trim() === "Sim" || statusAnterior.trim() === "Não")) {
+          const desejaAlterar = confirm(
+            `Você já respondeu a este convite anteriormente (${statusAnterior === "Sim" ? "Confirmado" : "Não comparecerá"}).\n\nDeseja alterar a sua presença?`
+          );
+
+          if (!desejaAlterar) {
+            fecharModalRSVP();
+            return;
+          }
+        }
+
+        document.getElementById('rsvp-display-familia').innerText = nomeFamiliaAtual;
+        renderizarListaMembrosRSVP();
+
+        document.getElementById('rsvp-etapa-busca').style.display = 'none';
+        document.getElementById('rsvp-etapa-form').style.display = 'block';
+
+      } catch (err) {
+        console.error("Erro na busca de RSVP:", err);
+        alert("Não foi possível localizar o convite no momento. Verifique a conexão.");
+      } finally {
+        btn.innerText = "Localizar Convite";
+        btn.disabled = false;
+      }
+    }
+
+    function renderizarListaMembrosRSVP() {
+      const container = document.getElementById('rsvp-lista-membros-familia');
+      container.innerHTML = '';
+
+      membrosFamiliaCarregados.forEach((membro, index) => {
+        const ehMenor = (membro.Maioridade || "").toLowerCase().includes("menor");
+        const jaConfirmado = membro["Confirmação"] === "Sim";
+        
+        const card = document.createElement('div');
+        card.className = `rsvp-membro-card ${jaConfirmado ? 'selecionado' : ''}`;
+        card.id = `card-membro-${index}`;
+
+        card.innerHTML = `
+          <div class="rsvp-membro-header" onclick="alternarSelecaoMembro(${index})">
+            <input type="checkbox" id="check-membro-${index}" ${jaConfirmado ? 'checked' : ''} onchange="tratarCheckMembro(${index}, event)">
+            <span class="rsvp-membro-nome">${membro.Nome}</span>
+            <span class="rsvp-membro-tag ${ehMenor ? 'tag-menor' : ''}">
+              ${ehMenor ? 'Criança / Menor' : 'Adulto'}
+            </span>
+          </div>
+
+          <div class="rsvp-membro-campos" id="campos-membro-${index}">
+            ${ehMenor ? `
+              <div style="display: flex; gap: 8px;">
+                <div class="form-group" style="margin-bottom: 0; width: 110px;">
+                  <label style="font-size:0.72rem;">Idade:*</label>
+                  <input type="number" class="form-input" id="idade-membro-${index}" placeholder="Ex: 5" value="${membro.Idade || ''}">
+                </div>
+                <div class="form-group" style="margin-bottom: 0; flex: 1;">
+                  <label style="font-size:0.72rem;">WhatsApp (opcional):</label>
+                  <input type="tel" class="form-input input-whatsapp-mask" id="tel-membro-${index}" placeholder="(xx) xxxxx-xxxx" value="${membro.Whatsapp || ''}">
+                </div>
+              </div>
+            ` : `
+              <div class="form-group" style="margin-bottom: 0;">
+                <label style="font-size:0.72rem;">WhatsApp:</label>
+                <input type="tel" class="form-input input-whatsapp-mask" id="tel-membro-${index}" placeholder="(xx) xxxxx-xxxx" value="${membro.Whatsapp || ''}">
+              </div>
+            `}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      inicializarMascarasWhatsApp();
+    }
+
+    function alternarSelecaoMembro(index) {
+      const checkbox = document.getElementById(`check-membro-${index}`);
+      checkbox.checked = !checkbox.checked;
+      atualizarEstadoVisualMembro(index);
+    }
+
+    function tratarCheckMembro(index, event) {
+      event.stopPropagation();
+      atualizarEstadoVisualMembro(index);
+    }
+
+    function atualizarEstadoVisualMembro(index) {
+      const checkbox = document.getElementById(`check-membro-${index}`);
+      const card = document.getElementById(`card-membro-${index}`);
+      card.classList.toggle('selecionado', checkbox.checked);
+    }
+
+    async function salvarRSVPFinal() {
+      const selecionados = [];
+
+      membrosFamiliaCarregados.forEach((membro, index) => {
+        const checkbox = document.getElementById(`check-membro-${index}`);
+        if (checkbox && checkbox.checked) {
+          const ehMenor = (membro.Maioridade || "").toLowerCase().includes("menor");
+          
+          let whatsappValor = membro.Whatsapp || "";
+          let idadeValor = membro.Idade || "";
+
+          const inputTel = document.getElementById(`tel-membro-${index}`);
+          if (inputTel && inputTel.value.trim() !== "") {
+            whatsappValor = inputTel.value.trim();
+          }
+
+          if (ehMenor) {
+            const inputIdade = document.getElementById(`idade-membro-${index}`);
+            if (inputIdade) idadeValor = inputIdade.value.trim();
+          }
+
+          selecionados.push({
+            num_convidado: membro["N° convidado"] || membro.num_convidado || (index + 1),
+            nome: membro.Nome,
+            familia: membro.Familia,
+            maioridade: membro.Maioridade,
+            whatsapp: whatsappValor,
+            idade: idadeValor
+          });
+        }
+      });
+
+      if (selecionados.length === 0) {
+        alert("Por favor, selecione ao menos uma pessoa da lista para confirmar a presença.");
+        return;
+      }
+
+      const statusPresenca = document.getElementById('rsvp-status-select').value;
+      const mensagemCarinho = document.getElementById('rsvp-msg-carinho').value;
+      const acessibilidadeOpcao = document.getElementById('rsvp-acess-select').value;
+      const acessibilidadeQual = (acessibilidadeOpcao === "Sim") ? document.getElementById('rsvp-acess-texto').value : "";
+      const observacoesGerais = document.getElementById('rsvp-obs').value;
+
+      const btn = document.getElementById('btn-salvar-rsvp');
+      btn.innerText = "Registrando presença...";
+      btn.disabled = true;
+
+      try {
+        await fetch(CONFIG_N8N_URL_SALVAR_RSVP, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            familia: nomeFamiliaAtual,
+            confirmacao: statusPresenca,
+            mensagem: mensagemCarinho || "",
+            acessibilidade: acessibilidadeQual || "",
+            observacao: observacoesGerais || "",
+            convidados_selecionados: selecionados
+          })
+        });
+
+        document.getElementById('rsvp-etapa-form').style.display = 'none';
+        document.getElementById('rsvp-etapa-sucesso').style.display = 'block';
+        dispararConfetesPrata();
+
+      } catch (err) {
+        console.error("Erro ao salvar RSVP:", err);
+        alert("Houve uma oscilação na rede ao salvar a presença. Verifique sua conexão.");
+      } finally {
+        btn.innerText = "Confirmar Presença da Família";
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // 7. LISTA DE PRESENTES DINÂMICA VIA N8N
+    // =========================================================================
+    let presentes = [];
+    const gridPresentes = document.getElementById('grid-cards');
+
+    async function carregarPresentesDoN8N() {
+      try {
+        const resposta = await fetch(CONFIG_N8N_URL_PRESENTES);
+        const dados = await resposta.json();
+
+        presentes = dados
+          .filter(item => item && (item.ID_presente || item.id))
+          .map(item => {
+            const rawPreco = item["Preço (R$)"] !== undefined ? item["Preço (R$)"] : item.preco;
+            const precoLimpo = parseFloat(String(rawPreco || "0").replace(/\./g, "").replace(",", ".")) || 0;
+
+            return {
+              id: parseInt(item.ID_presente || item.id),
+              nome: item["Nome presente"] || item.nome || "Presente",
+              preco: precoLimpo,
+              minContribuicao: parseInt(item["% minima contribuição"] || item.minContribuicao) || 100,
+              pctPago: parseInt(item["% pagamento"] || item.pctPago) || 0,
+              imagem: item.Imagem || item.imagem || "",
+              linkSite: (item["Link site"] === "N/A" || !item["Link site"]) ? "" : item["Link site"]
+            };
+          });
+
+        renderizarPresentes();
+      } catch (erro) {
+        console.error("Erro ao carregar presentes do n8n:", erro);
+        gridPresentes.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--cinza-editorial);">
+            Não foi possível carregar os presentes no momento. Verifique se o n8n está ativo com HTTPS.
+          </div>
+        `;
+      }
+    }
+
+    function renderizarPresentes() {
+      gridPresentes.innerHTML = '';
+
+      presentes.forEach((item, index) => {
+        const restante = 100 - item.pctPago;
+        const concluido = restante <= 0;
+        const permiteSlider = !concluido && item.minContribuicao < 100 && restante >= (2 * item.minContribuicao);
+        const valorInicial = permiteSlider ? item.minContribuicao : restante;
+
+        const card = document.createElement('div');
+        card.className = `card reveal reveal-delay-${(index % 3) + 1}`;
+
+        card.innerHTML = `
+          <div class="card-img-wrapper">
+            <img class="card-img" src="${item.imagem}" alt="${item.nome}">
+            <span class="card-badge ${concluido ? 'badge-concluido' : ''}">
+              ${concluido ? 'Concluído' : `${item.pctPago}% arrecadado`}
+            </span>
+          </div>
+
+          <div class="card-body">
+            <h3 class="card-title">${item.nome}</h3>
+            <div class="card-total">Valor: R$ ${item.preco.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</div>
+
+            <div class="progress-box">
+              <div class="progress-labels">
+                <span>Progresso</span>
+                <span>${item.pctPago}%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" style="width: ${item.pctPago}%;"></div>
+              </div>
+            </div>
+
+            ${!concluido ? `
+              ${permiteSlider ? `
+                <div class="slider-container">
+                  <div class="slider-details">
+                    <span>Sua cota: <strong id="lbl-pct-${item.id}">${valorInicial}%</strong></span>
+                    <span><strong id="lbl-val-${item.id}">R$ ${(item.preco * (valorInicial / 100)).toFixed(2)}</strong></span>
+                  </div>
+                  <input 
+                    type="range" 
+                    class="slider" 
+                    id="slider-${item.id}"
+                    min="${item.minContribuicao}" 
+                    max="${restante}" 
+                    step="5" 
+                    value="${valorInicial}"
+                    oninput="tratarSlider(${item.id}, ${item.preco}, ${item.pctPago}, ${item.minContribuicao})"
+                  >
+                  <span style="font-size:0.7rem; color:var(--cinza-editorial); margin-top:4px; display:block;">
+                    Mínimo: ${item.minContribuicao}% • Salto para ${restante}%
+                  </span>
+                </div>
+              ` : `
+                <div style="font-size:0.85rem; color:var(--cinza-editorial); margin-bottom:14px;">
+                  ${item.minContribuicao === 100 ? 'Item único (100%)' : `Resta apenas ${restante}% (R$ ${(item.preco * (restante/100)).toFixed(2)})`}
+                </div>
+              `}
+
+              <div class="card-actions">
+                <button class="btn btn-primary" onclick="abrirModalPagamento(${item.id})">
+                  ${permiteSlider ? 'Contribuir em dinheiro' : 'Presentear com este valor'}
+                </button>
+
+                ${item.linkSite ? `
+                  <button class="btn btn-outline" onclick="abrirModalFisico(${item.id})">
+                    Dar presente físico
+                  </button>
+                ` : ''}
+              </div>
+            ` : `
+              <div class="card-actions">
+                <button class="btn btn-disabled" disabled>Item totalmente presenteado</button>
+              </div>
+            `}
+          </div>
+        `;
+        gridPresentes.appendChild(card);
+      });
+
+      ativarScrollReveal();
+    }
+
+    function tratarSlider(id, precoTotal, pctPago, minContrib) {
+      const slider = document.getElementById(`slider-${id}`);
+      const restante = 100 - pctPago;
+      const tetoIntermediario = restante - minContrib;
+      let val = parseInt(slider.value);
+
+      if (val > tetoIntermediario && val < restante) {
+        const pontoMedio = tetoIntermediario + (restante - tetoIntermediario) / 2;
+        val = (val >= pontoMedio) ? restante : tetoIntermediario;
+        slider.value = val;
+      }
+
+      const valorEmReais = (precoTotal * (val / 100));
+      document.getElementById(`lbl-pct-${id}`).innerText = `${val}%`;
+      document.getElementById(`lbl-val-${id}`).innerText = `R$ ${valorEmReais.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+    }
+
+    // =========================================================================
+    // 8. PIX ESTÁTICO (BACEN)
+    // =========================================================================
+    function formatarCampoEMV(id, valor) {
+      const tamanho = String(valor.length).padStart(2, "0");
+      return `${id}${tamanho}${valor}`;
+    }
+
+    function normalizarTextoPix(str, maxLen) {
+      return str
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toUpperCase()
+        .replace(/[^A-Z0-9 ]/g, "")
+        .substring(0, maxLen);
+    }
+
+    function calcularCRC16(payload) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < payload.length; i++) {
+        crc ^= (payload.charCodeAt(i) << 8);
+        for (let j = 0; j < 8; j++) {
+          if ((crc & 0x8000) !== 0) {
+            crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+          } else {
+            crc = (crc << 1) & 0xFFFF;
+          }
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function gerarCodigoPixBRCode(chave, valorReais, nome = "PEDRO D DOMINGUES", cidade = "CAMPINAS") {
+      const chaveTratada = chave.trim();
+      const nomeTratado = normalizarTextoPix(nome, 25);
+      const cidadeTratada = normalizarTextoPix(cidade, 15);
+      const valorFormatado = Number(valorReais).toFixed(2);
+
+      const gui = formatarCampoEMV("00", "BR.GOV.BCB.PIX");
+      const key = formatarCampoEMV("01", chaveTratada);
+      const campo26 = formatarCampoEMV("26", gui + key);
+
+      const txid = formatarCampoEMV("05", "***");
+      const campo62 = formatarCampoEMV("62", txid);
+
+      let payload = 
+        formatarCampoEMV("00", "01") +
+        campo26 +
+        formatarCampoEMV("52", "0000") +
+        formatarCampoEMV("53", "986") +
+        formatarCampoEMV("54", valorFormatado) +
+        formatarCampoEMV("58", "BR") +
+        formatarCampoEMV("59", nomeTratado) +
+        formatarCampoEMV("60", cidadeTratada) +
+        campo62 +
+        "6304";
+
+      payload += calcularCRC16(payload);
+      return payload;
+    }
+
+    function atualizarAreaPix(valorCota) {
+      const chavePix = obterChavePixAtual();
+      const payloadPix = gerarCodigoPixBRCode(chavePix, valorCota);
+      
+      document.getElementById('pix-copia-cola').value = payloadPix;
+      
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(payloadPix)}`;
+      document.getElementById('img-qrcode-pix').src = qrUrl;
+    }
+
+    function copiarPixCopiaCola() {
+      const input = document.getElementById('pix-copia-cola');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(input.value);
+      alert('Código PIX Copia e Cola copiado com sucesso!');
+    }
+
+    // =========================================================================
+    // 9. MODAIS DE PAGAMENTO & CARTÃO
+    // =========================================================================
+    let itemSelecionado = null;
+    let cotaFinalPct = 0;
+    let cotaFinalReais = 0;
+
+    let transacaoAtualId = null;
+    let timestampInicioCartao = null;
+    let timestampPrimeiraChecagem = null;
+    let timestampExpiracaoFinal = null;
+    let loopMonitoramentoHorarioReal = null;
+
+    function abrirModalPagamento(id) {
+      const item = presentes.find(p => p.id === id);
+      itemSelecionado = item;
+      const restante = 100 - item.pctPago;
+
+      const slider = document.getElementById(`slider-${id}`);
+      cotaFinalPct = slider ? parseInt(slider.value) : restante;
+      cotaFinalReais = (item.preco * (cotaFinalPct / 100));
+
+      document.getElementById('modal-item-nome').innerText = item.nome;
+      document.getElementById('modal-cota-pct').innerText = `${cotaFinalPct}%`;
+      document.getElementById('modal-cota-val').innerText = `R$ ${cotaFinalReais.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+      document.getElementById('pix-valor-display').innerText = `R$ ${cotaFinalReais.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+
+      atualizarAreaPix(cotaFinalReais);
+
+      document.getElementById('pagamento-etapa-form').style.display = 'block';
+      document.getElementById('pagamento-etapa-espera').style.display = 'none';
+      document.getElementById('pagamento-etapa-sucesso').style.display = 'none';
+      document.getElementById('modal-pagamento').style.display = 'flex';
+      inicializarMascarasWhatsApp();
+    }
+
+    function fecharModalPagamento() {
+      limparTodosTimers();
+      transacaoAtualId = null;
+      document.getElementById('modal-pagamento').style.display = 'none';
+    }
+
+    function desistirDoPresente() {
+      document.getElementById('modal-pagamento').style.display = 'none';
+    }
+
+    function fecharModalFisico() {
+      document.getElementById('modal-fisico').style.display = 'none';
+    }
+
+    function adicionarLinhaPagante() {
+      const lista = document.getElementById('lista-participantes-pagamento');
+      const div = document.createElement('div');
+      div.className = 'membro-linha';
+      div.innerHTML = `
+        <input type="text" class="form-input pagante-nome" placeholder="Outro Participante (Família/Amigo)">
+        <input type="tel" class="form-input pagante-tel input-whatsapp-mask" style="max-width: 155px;" placeholder="(xx) xxxxx-xxxx">
+        <button type="button" class="btn-remove-linha" onclick="removerEstaLinha(this)">✕</button>
+      `;
+      lista.appendChild(div);
+      inicializarMascarasWhatsApp();
+    }
+
+    function removerEstaLinha(btn) {
+      if (btn && btn.parentElement) {
+        btn.parentElement.remove();
+      }
+    }
+
+    function selecionarMetodo(m) {
+      document.getElementById('btn-tab-pix').classList.toggle('active', m === 'pix');
+      document.getElementById('btn-tab-cartao').classList.toggle('active', m === 'cartao');
+      document.getElementById('area-pix').style.display = (m === 'pix') ? 'block' : 'none';
+      document.getElementById('area-cartao').style.display = (m === 'cartao') ? 'block' : 'none';
+    }
+
+    function obterTelefoneSuporteNoivos() {
+      return (estadoNuvem.config && estadoNuvem.config.tel_suporte) || "19994495924";
+    }
+
+    async function editarTelefoneSuporteNoivos() {
+      const telAtual = obterTelefoneSuporteNoivos();
+      const novo = prompt("Digite o WhatsApp dos Noivos para receber comprovantes:", telAtual);
+      if (novo && novo.trim() !== "") {
+        const apenasDigitos = novo.replace(/\D/g, "");
+        await salvarEstadoNuvem({ config: { tel_suporte: apenasDigitos } }, "WhatsApp dos Noivos atualizado para todos!");
+        atualizarLinkWhatsAppSuporte();
+      }
+    }
+
+    function atualizarLinkWhatsAppSuporte() {
+      const tel = obterTelefoneSuporteNoivos();
+      const btnWpp = document.getElementById('btn-contato-whatsapp-noivos');
+      if (btnWpp) {
+        const textoMsg = encodeURIComponent(
+          `Olá Mariana & Pedro! Efetuei o pagamento da cota do presente (${itemSelecionado ? itemSelecionado.nome : 'Presente'}) no cartão (ID: ${transacaoAtualId}), mas a confirmação automática expirou. Segue o comprovante!`
+        );
+        btnWpp.href = `https://wa.me/55${tel}?text=${textoMsg}`;
+      }
+    }
+
+    function limparTodosTimers() {
+      if (loopMonitoramentoHorarioReal) {
+        clearInterval(loopMonitoramentoHorarioReal);
+        loopMonitoramentoHorarioReal = null;
+      }
+      timestampInicioCartao = null;
+      timestampPrimeiraChecagem = null;
+      timestampExpiracaoFinal = null;
+    }
+
+    async function checarStatusNaPlanilha(idTransacao) {
+      if (!idTransacao) return false;
+      try {
+        const res = await fetch(`${CONFIG_N8N_URL_STATUS}?id_transacao=${encodeURIComponent(idTransacao)}`, {
+          method: "GET"
+        });
+        if (res.ok) {
+          const data = await res.json();
+          return (data.status === "approved" || data.status === "Confirmado");
+        }
+      } catch (e) {
+        console.warn("Aguardando confirmação...", e);
+      }
+      return false;
+    }
+
+    function finalizarPagamentoSucesso() {
+      limparTodosTimers();
+      transacaoAtualId = null;
+
+      document.getElementById('modal-pagamento').style.display = 'flex';
+      document.getElementById('pagamento-etapa-form').style.display = 'none';
+      document.getElementById('pagamento-etapa-espera').style.display = 'none';
+      document.getElementById('pagamento-etapa-sucesso').style.display = 'block';
+
+      dispararConfetesPrata();
+      carregarPresentesDoN8N();
+    }
+
+    function finalizarPagamentoTimeout() {
+      const modal = document.getElementById('modal-pagamento');
+      const aindaEstaAberto = modal && modal.style.display !== 'none';
+
+      limparTodosTimers();
+      transacaoAtualId = null;
+
+      if (!aindaEstaAberto) return;
+
+      atualizarLinkWhatsAppSuporte();
+      document.getElementById('pagamento-etapa-form').style.display = 'none';
+      document.getElementById('pagamento-etapa-espera').style.display = 'block';
+      document.getElementById('sub-espera-acao').style.display = 'none';
+      document.getElementById('sub-espera-falha').style.display = 'block';
+    }
+
+    let ultimaConsultaReal = 0;
+    let intervaloChecagemPassiva = 30000;
+
+    async function avaliarCronogramaHorarioReal() {
+      if (!transacaoAtualId || !timestampExpiracaoFinal) return;
+      const agora = Date.now();
+
+      if (agora >= timestampExpiracaoFinal) {
+        finalizarPagamentoTimeout();
+        return;
+      }
+
+      if (agora < timestampPrimeiraChecagem) {
+        const segRestantes = Math.ceil((timestampPrimeiraChecagem - agora) / 1000);
+        const elStatus = document.getElementById('txt-status-monitoramento');
+        if (elStatus) elStatus.innerText = `Aguardando aprovação... Primeira checagem em ${segRestantes}s.`;
+        return;
+      }
+
+      if (agora - ultimaConsultaReal >= intervaloChecagemPassiva) {
+        ultimaConsultaReal = agora;
+        const elStatus = document.getElementById('txt-status-monitoramento');
+        if (elStatus) elStatus.innerText = "Consultando status...";
+
+        const pago = await checarStatusNaPlanilha(transacaoAtualId);
+        if (pago) {
+          finalizarPagamentoSucesso();
+        }
+      }
+    }
+
+    async function confirmarPix() {
+      const pagantes = Array.from(document.querySelectorAll('.pagante-nome')).map(i => i.value).filter(Boolean);
+      const telefones = Array.from(document.querySelectorAll('.pagante-tel')).map(i => i.value).filter(Boolean);
+      const mensagem = document.getElementById('modal-pag-msg').value;
+
+      if (pagantes.length === 0) {
+        alert("Preencha o seu nome.");
+        return;
+      }
+
+      const btn = document.getElementById('btn-concluir-pix');
+      btn.innerText = "Registrando...";
+      btn.disabled = true;
+
+      try {
+        await fetch(CONFIG_N8N_URL_PAGAMENTO, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id_contribuicao: "pix_" + Date.now().toString(),
+            id_presente: itemSelecionado.id,
+            nome_convidado: pagantes.join(" & "),
+            telefone: telefones.join(" / "),
+            valor_pago: cotaFinalReais,
+            porcentagem: cotaFinalPct,
+            tipo_pagamento: "PIX",
+            status_pagamento: "Confirmado",
+            mensagem: mensagem || "Sem mensagem",
+            data_hora: new Date().toLocaleString("pt-BR")
+          })
+        });
+
+        document.getElementById('pagamento-etapa-form').style.display = 'none';
+        document.getElementById('pagamento-etapa-sucesso').style.display = 'block';
+        dispararConfetesPrata();
+        carregarPresentesDoN8N();
+
+      } catch (erro) {
+        alert("Houve uma falha ao registrar o pagamento.");
+      } finally {
+        btn.innerText = "Já realizei o pagamento via PIX";
+        btn.disabled = false;
+      }
+    }
+
+    async function iniciarFluxoCartaoMercadoPago() {
+      const pagantes = Array.from(document.querySelectorAll('.pagante-nome')).map(i => i.value).filter(Boolean);
+      const telefones = Array.from(document.querySelectorAll('.pagante-tel')).map(i => i.value).filter(Boolean);
+      const mensagem = document.getElementById('modal-pag-msg').value;
+
+      if (pagantes.length === 0) {
+        alert("Preencha o seu nome nos participantes.");
+        return;
+      }
+
+      const btn = document.getElementById('btn-iniciar-cartao');
+      btn.innerText = "Gerando checkout...";
+      btn.disabled = true;
+
+      const idTransacaoUnico = "card_" + Date.now().toString();
+      transacaoAtualId = idTransacaoUnico;
+
+      try {
+        const resposta = await fetch(CONFIG_N8N_URL_CRIAR_CARTAO, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id_transacao: idTransacaoUnico,
+            id_presente: itemSelecionado.id,
+            nome_presente: itemSelecionado.nome,
+            porcentagem: cotaFinalPct,
+            valor_cota: cotaFinalReais,
+            nome_convidado: pagantes.join(" & "),
+            telefone: telefones.join(" / "),
+            mensagem: mensagem || "Sem mensagem"
+          })
+        });
+
+        if (!resposta.ok) throw new Error("Erro");
+        const dadosRetorno = await resposta.json();
+        const initPoint = dadosRetorno.sandbox_init_point || dadosRetorno.init_point || dadosRetorno.url_checkout;
+
+        if (!initPoint) throw new Error("Link não encontrado");
+
+        document.getElementById('link-reabrir-mercadopago').href = initPoint;
+        atualizarLinkWhatsAppSuporte();
+        window.open(initPoint, '_blank');
+
+        document.getElementById('pagamento-etapa-form').style.display = 'none';
+        document.getElementById('pagamento-etapa-espera').style.display = 'block';
+        document.getElementById('sub-espera-acao').style.display = 'block';
+        document.getElementById('sub-espera-falha').style.display = 'none';
+
+        limparTodosTimers();
+        const agora = Date.now();
+        timestampInicioCartao = agora;
+        timestampPrimeiraChecagem = agora + 120000;
+        timestampExpiracaoFinal = agora + 630000;
+        intervaloChecagemPassiva = 30000;
+        ultimaConsultaReal = 0;
+
+        loopMonitoramentoHorarioReal = setInterval(avaliarCronogramaHorarioReal, 1000);
+
+      } catch (err) {
+        alert("Não foi possível gerar o link de pagamento.");
+      } finally {
+        btn.innerText = "Prosseguir para o Cartão";
+        btn.disabled = false;
+      }
+    }
+
+    function cliqueAcelerarChecagem() {
+      timestampPrimeiraChecagem = Date.now();
+      intervaloChecagemPassiva = 5000;
+      ultimaConsultaReal = 0;
+      avaliarCronogramaHorarioReal();
+    }
+
+    // 10. PRESENTE FÍSICO
+    let itemFisicoSelecionado = null;
+
+    function abrirModalFisico(id) {
+      itemFisicoSelecionado = presentes.find(p => p.id === id);
+      document.getElementById('fisico-item-nome').innerText = itemFisicoSelecionado.nome;
+      document.getElementById('fisico-msg').value = '';
+      document.getElementById('modal-fisico').style.display = 'flex';
+      inicializarMascarasWhatsApp();
+    }
+
+    function adicionarLinhaFisico() {
+      const lista = document.getElementById('lista-participantes-fisico');
+      const div = document.createElement('div');
+      div.className = 'membro-linha';
+      div.innerHTML = `
+        <input type="text" class="form-input fisico-nome" placeholder="Outro Participante (Família/Amigo)">
+        <input type="tel" class="form-input fisico-tel input-whatsapp-mask" style="max-width: 155px;" placeholder="(xx) xxxxx-xxxx">
+        <button type="button" class="btn-remove-linha" onclick="removerEstaLinha(this)">✕</button>
+      `;
+      lista.appendChild(div);
+      inicializarMascarasWhatsApp();
+    }
+
+    function iniciarConfirmacaoFisico() {
+      const nomes = Array.from(document.querySelectorAll('.fisico-nome')).map(i => i.value).filter(Boolean);
+      if (nomes.length === 0) {
+        alert("Preencha o seu nome.");
+        return;
+      }
+      document.getElementById('modal-aviso-fisico').style.display = 'flex';
+    }
+
+    function voltarParaOutroPresenteFisico() {
+      document.getElementById('modal-aviso-fisico').style.display = 'none';
+      fecharModalFisico();
+    }
+
+    async function efetivarCompromissoFisico() {
+      const nomes = Array.from(document.querySelectorAll('.fisico-nome')).map(i => i.value).filter(Boolean);
+      const telefones = Array.from(document.querySelectorAll('.fisico-tel')).map(i => i.value).filter(Boolean);
+      const mensagem = document.getElementById('fisico-msg').value;
+
+      let abaLoja = null;
+      let urlLoja = itemFisicoSelecionado.linkSite || "";
+      if (urlLoja && !urlLoja.startsWith("http")) urlLoja = "https://" + urlLoja;
+      if (urlLoja) abaLoja = window.open('about:blank', '_blank');
+
+      try {
+        await fetch(CONFIG_N8N_URL_PAGAMENTO, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id_contribuicao: "fisico_" + Date.now().toString(),
+            id_presente: itemFisicoSelecionado.id,
+            nome_convidado: nomes.join(" & "),
+            telefone: telefones.join(" / "),
+            valor_pago: itemFisicoSelecionado.preco,
+            porcentagem: 100,
+            tipo_pagamento: "Físico",
+            status_pagamento: "Confirmado",
+            mensagem: mensagem || "Presente físico assumido",
+            data_hora: new Date().toLocaleString("pt-BR")
+          })
+        });
+
+        document.getElementById('modal-aviso-fisico').style.display = 'none';
+        fecharModalFisico();
+        dispararConfetesPrata();
+        carregarPresentesDoN8N();
+
+        if (abaLoja && urlLoja) abaLoja.location.href = urlLoja;
+      } catch (err) {
+        if (abaLoja) abaLoja.close();
+        alert("Houve uma falha ao registrar o presente.");
+      }
+    }
+
+    // 11. MURAL DE RECADOS PÚBLICO E PERMANENTE NA CLOUDFLARE (R2)
+    const estilosPostit = ['tom-verde-salvia', 'tom-verde-oliva', 'tom-verde-menta', 'tom-lavanda', 'tom-lilas-acinzentado', 'tom-roxo-suave'];
+    let recados = [
+      { id: 'padrao-1', msg: "Que a presença de Deus seja o alicerce diário do novo lar de vocês. Com todo amor!", autor: "Tia Ana & Tio Carlos", tom: "tom-verde-salvia" },
+      { id: 'padrao-2', msg: "Contando os dias para celebrar esse amor!", autor: "Mariana e Lucas", tom: "tom-lavanda" }
+    ];
+
+    function escaparHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function carregarMural() {
+      if (!MODO_OFFLINE_FILE) {
+        try {
+          const resp = await fetch('/api/mural', { cache: 'no-store' });
+          if (resp.ok) {
+            const dados = await resp.json();
+            if (Array.isArray(dados.recados)) recados = dados.recados;
+          }
+        } catch (err) {
+          console.warn("Erro ao carregar mural da nuvem:", err);
+        }
+      }
+      renderizarMural();
+    }
+
+    function renderizarMural() {
+      const grid = document.getElementById('mural-grid');
+      grid.innerHTML = '';
+
+      recados.forEach((r, index) => {
+        const postit = document.createElement('div');
+        const classeTom = estilosPostit.includes(r.tom) ? r.tom : estilosPostit[index % estilosPostit.length];
+        postit.className = `postit ${classeTom} ${modoNoivosAtivo ? 'modo-admin-ativo' : ''}`;
+
+        postit.innerHTML = `
+          <button class="btn-deletar-postit" title="Excluir recado" onclick="excluirRecadoMural(${index})">✕</button>
+          <div class="postit-msg">“${escaparHtml(r.msg)}”</div>
+          <div class="postit-autor">— ${escaparHtml(r.autor)}</div>
+        `;
+        grid.appendChild(postit);
+      });
+    }
+
+    async function adicionarRecadoMural() {
+      const msg = document.getElementById('mural-input-msg').value;
+      const autor = document.getElementById('mural-input-autor').value;
+
+      if (!msg || !msg.trim() || !autor || !autor.trim()) {
+        alert("Preencha o recado e sua assinatura.");
+        return;
+      }
+      const tomSorteado = estilosPostit[Math.floor(Math.random() * estilosPostit.length)];
+
+      if (!MODO_OFFLINE_FILE) {
+        try {
+          mostrarToastNuvem("Publicando seu recado...", true);
+          const resp = await fetch('/api/mural', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ msg: msg.trim(), autor: autor.trim(), tom: tomSorteado })
+          });
+          const dados = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            ocultarToastNuvem();
+            alert("Não foi possível publicar o recado: " + (dados.error || resp.status));
+            return;
+          }
+          if (Array.isArray(dados.recados)) recados = dados.recados;
+          mostrarToastNuvem("Recado publicado com carinho!");
+        } catch (err) {
+          ocultarToastNuvem();
+          alert("Erro de conexão ao publicar recado.");
+          return;
+        }
+      } else {
+        recados.unshift({ id: String(Date.now()), msg: msg.trim(), autor: autor.trim(), tom: tomSorteado });
+      }
+
+      renderizarMural();
+      document.getElementById('mural-input-msg').value = '';
+      document.getElementById('mural-input-autor').value = '';
+      dispararConfetesPrata();
+    }
+
+    async function excluirRecadoMural(index) {
+      if (!confirm("Deseja realmente apagar este recado do mural para todos?")) return;
+      const alvo = recados[index];
+      if (!alvo) return;
+
+      if (!MODO_OFFLINE_FILE) {
+        try {
+          const resp = await fetch('/api/mural', {
+            method: 'DELETE',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Admin-Password': senhaNoivosSessao
+            },
+            body: JSON.stringify({ id: alvo.id, index })
+          });
+          const dados = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            alert("Erro ao excluir recado: " + (dados.error || resp.status));
+            return;
+          }
+          if (Array.isArray(dados.recados)) recados = dados.recados;
+          mostrarToastNuvem("Recado excluído permanentemente.");
+        } catch (err) {
+          alert("Erro de conexão ao excluir recado.");
+          return;
+        }
+      } else {
+        recados.splice(index, 1);
+      }
+      renderizarMural();
+    }
+
+    function ativarScrollReveal() {
+      const elementos = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('active');
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+      elementos.forEach(el => observer.observe(el));
+    }
+
+    // Inicialização (carrega estado permanente da Cloudflare + n8n + mural)
+    carregarEstadoNuvem();
+    carregarPresentesDoN8N();
+    carregarMural();
+    atualizarBotoesAdmin();
+    inicializarMascarasWhatsApp();
+  </script>
+</body>
+</html>

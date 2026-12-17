@@ -1,0 +1,7 @@
+name = "casamento-mariana-e-pedro"
+pages_build_output_dir = "."
+compatibility_date = "2025-01-01"
+
+[[r2_buckets]]
+binding = "CASAMENTO_R2"
+bucket_name = "casamento-mariana-pedro-midia"
