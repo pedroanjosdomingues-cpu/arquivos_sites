@@ -3135,7 +3135,7 @@
 
         if (!resposta.ok) throw new Error("Erro");
         const dadosRetorno = await resposta.json();
-        const initPoint = dadosRetorno.sandbox_init_point || dadosRetorno.init_point || dadosRetorno.url_checkout;
+        const initPoint = dadosRetorno.init_point || dadosRetorno.url_checkout;
 
         if (!initPoint) throw new Error("Link não encontrado");
 

@@ -1,6 +1,10 @@
 name = "casamento-mariana-e-pedro"
-pages_build_output_dir = "."
+main = "worker.js"
 compatibility_date = "2025-01-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
 
 [[r2_buckets]]
 binding = "CASAMENTO_R2"
