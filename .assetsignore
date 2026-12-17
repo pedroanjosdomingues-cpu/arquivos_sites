@@ -1,0 +1,7 @@
+functions/
+lib/
+worker.js
+wrangler.toml
+README_CLOUDFLARE.txt
+.assetsignore
+.git/
